@@ -1,46 +1,19 @@
-# Projeto Estoque
+# Sistema de Controle de Estoque
 
-Aplicação simples de gestão de estoque em HTML/CSS/JavaScript.
+Este é um sistema web responsivo e moderno para a gestão e controle de estoque de mercadorias.
 
-## Arquivos principais
-- `index.html` — página principal do sistema de estoque, com cadastro de produtos, carrinho, relatórios e exportação.
-- `estoque_elegante.html` — outra versão de interface do estoque.
+## Para que serve?
 
-## Funcionalidades
-- Visualização do inventário de produtos
-- Ajuste de estoque (+ / -)
-- Adição de itens ao carrinho
-- Visualização de detalhes do produto em modal
-- Registro de saídas de estoque
-- Exportação de inventário, histórico de saídas e relatório completo em CSV
+O projeto serve para facilitar o controle de inventário de produtos, oferecendo as seguintes funcionalidades:
+- **Gestão de Inventário**: Cadastro, visualização, edição e exclusão de produtos em estoque.
+- **Movimentações**: Ajuste rápido de saldo de estoque (+/-) e controle de saídas de mercadorias.
+- **Relatórios**: Geração e exportação de relatórios completos em formato CSV, incluindo tabelas de inventário e histórico de saídas.
+- **Painel Interativo**: Interface intuitiva para acompanhamento do status do estoque em tempo real.
 
-## Como usar a exportação de relatórios
-1. Acesse a aba `Relatórios` no painel principal.
-2. Clique em `Exportar relatório` para gerar um arquivo CSV completo.
-3. O arquivo inclui:
-   - resumo com total em estoque, saídas, itens e fornecedores
-   - tabela de inventário com status de cada produto
-   - tabela de histórico de saídas com datas e valores
-4. Salve o arquivo no seu computador e abra com Excel, LibreOffice ou outro leitor de CSV.
+## Linguagens e Tecnologias Utilizadas
 
-## Como rodar
-1. Abra o terminal na pasta do projeto:
-   ```powershell
-   cd "c:\Users\Murillo Silva\Documents\Projeto Estoque"
-   ```
-2. Inicie um servidor local:
-   ```powershell
-   python -m http.server 8000
-   ```
-3. Acesse no navegador:
-   ```
-   http://localhost:8000/index.html
-   ```
-
-## GitHub
-- Branch atual: `15-EJC`
-- Repositório remoto `ejc`: `git@github.com:Murillooh/15-EJC.git`
-
-## Observações
-- Nenhuma dependência externa é necessária para rodar o projeto localmente.
-- O projeto funciona diretamente no navegador com o servidor local.
+O sistema foi desenvolvido utilizando as seguintes tecnologias:
+- **HTML5**: Estruturação semântica de toda a aplicação e formulários.
+- **CSS3**: Estilização personalizada, com suporte a temas (claro e escuro) e design responsivo.
+- **JavaScript (ES6+)**: Lógica da aplicação, processamento de dados do estoque, geração de CSVs dinâmicos e controle de interface.
+- **Supabase**: Integração com banco de dados em nuvem para persistência em tempo real das informações de estoque.

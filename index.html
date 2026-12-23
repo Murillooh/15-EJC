@@ -49,7 +49,7 @@
       --opt-bg: #1C1C27;
       --r: 12px;
       --rm: 9px;
-      --rs: 7px;
+      --rs: 10px;
     }
 
     :root.light {
@@ -112,20 +112,20 @@
 
     /* SIDEBAR */
     .sidebar {
-      width: 220px;
-      min-width: 220px;
+      width: 230px;
+      min-width: 230px;
       background: var(--s1);
       border-right: 1px solid var(--gold-bd);
       display: flex;
       flex-direction: column;
       overflow-y: auto;
       z-index: 20;
-      flex-shrink: 0
+      flex-shrink: 0;
     }
 
     .sb-brand {
-      padding: 1.6rem 1.4rem 1.35rem;
-      border-bottom: 1px solid var(--gold-bd)
+      padding: 1.5rem 1.2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     .sb-eye {
@@ -134,79 +134,137 @@
       text-transform: uppercase;
       color: var(--text-m);
       font-weight: 500;
-      margin-bottom: 5px
+      margin-bottom: 5px;
     }
 
     .sb-name {
-      font-family: 'Elms Sans', sans-serif;
+      font-family: 'Cinzel', serif;
       font-size: 26px;
       font-weight: 700;
       color: var(--gold);
       letter-spacing: .5px;
-      line-height: 1
+      line-height: 1;
     }
 
     .sb-name em {
       font-style: italic;
       color: var(--gold-l);
-      font-weight: 500
+      font-weight: 500;
     }
 
     .sb-nav {
       padding: 1.1rem 0 .8rem;
-      flex: 1
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
     }
 
     .sb-sec {
-      font-size: 9px;
-      letter-spacing: 3px;
+      font-size: 9.5px;
+      letter-spacing: 2px;
       text-transform: uppercase;
-      color: var(--text-k);
-      font-weight: 600;
-      padding: .4rem 1.4rem .25rem
+      color: var(--text-s);
+      opacity: 0.45;
+      font-weight: 700;
+      padding: 0.7rem 1.2rem 0.25rem;
     }
 
     .ni {
       display: flex;
       align-items: center;
-      gap: 9px;
-      padding: .62rem 1.4rem;
+      gap: 10px;
+      padding: 0.58rem 0.9rem;
+      margin: 0.15rem 0.8rem;
       font-size: 13px;
       color: var(--text-s);
       cursor: pointer;
-      border-left: 2px solid transparent;
+      border-radius: 10px;
       transition: all .15s;
-      user-select: none
+      user-select: none;
+      border: 1px solid transparent;
     }
 
     .ni svg {
-      width: 15px;
-      height: 15px;
+      width: 16px;
+      height: 16px;
       flex-shrink: 0;
       opacity: .5;
-      transition: opacity .15s
+      transition: opacity .15s, color .15s;
     }
 
     .ni:hover {
       color: var(--text);
-      background: var(--gold-bg);
-      border-left-color: var(--gold-bds)
+      background: rgba(255, 255, 255, 0.035);
     }
 
     .ni:hover svg {
-      opacity: .8
+      opacity: .8;
     }
 
     .ni.active {
       color: var(--gold-l);
-      background: rgba(200, 168, 75, .08);
-      border-left-color: var(--gold);
-      font-weight: 500
+      background: rgba(200, 168, 75, .12);
+      border: 1px solid rgba(200, 168, 75, 0.2) !important;
+      font-weight: 600;
     }
 
     .ni.active svg {
       opacity: 1;
-      color: var(--gold)
+      color: var(--gold);
+    }
+
+    /* Submenu de Configurações na Barra Lateral */
+    .sidebar-submenu {
+      display: none;
+      flex-direction: column;
+      gap: 0.25rem;
+      margin: 0.4rem 1.4rem;
+      padding: 0.5rem;
+      background: rgba(255, 255, 255, 0.015);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+    }
+
+    .light .sidebar-submenu {
+      background: rgba(0, 0, 0, 0.015);
+      border-color: rgba(0, 0, 0, 0.06);
+    }
+
+    .sub-item {
+      padding: 0.45rem 0.6rem !important;
+      font-size: 11.5px !important;
+      border-radius: 10px !important;
+      border-left: none !important;
+      color: var(--text-m);
+      min-height: auto !important;
+    }
+
+    .sub-item:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .light .sub-item:hover {
+      background: rgba(0, 0, 0, 0.03);
+    }
+
+    .sub-item.active {
+      color: var(--gold);
+      background: rgba(200, 168, 75, 0.08);
+      border: 1px solid rgba(200, 168, 75, 0.2) !important;
+    }
+
+    .sub-item-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      font-size: 11px;
+      margin-right: 4px;
+      flex-shrink: 0;
     }
 
     .sb-foot {
@@ -234,41 +292,84 @@
     .topbar {
       background: var(--s1);
       border-bottom: 1px solid var(--gold-bd);
-      padding: 1rem 1.25rem;
+      padding: 0.85rem 1.25rem;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      justify-content: space-between;
+      flex-direction: column;
+      gap: 0.75rem;
       flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     }
 
-    .tb-l {
+    .topbar-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+
+    .topbar-brand-search {
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      flex: 1 1 300px;
+      gap: 0.75rem;
+      flex: 1 1 280px;
       min-width: 0;
+    }
+
+    .btn-menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--text-s);
+      padding: 6px 9px;
+      border-radius: var(--rs);
+      cursor: pointer;
+      font-size: 16px;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .btn-menu-toggle:hover {
+      background: var(--gold-bg);
+      border-color: var(--gold-bd);
+      color: var(--text);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.6rem;
+      flex-shrink: 0;
     }
 
     .filters {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      flex: 1 1 500px;
-      justify-content: flex-start;
-      min-width: 0;
+      gap: 0.5rem;
+      width: 100%;
+      align-items: center;
     }
 
-    .topbar > #tba,
-    .topbar-actions {
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      flex: 0 0 auto;
-      min-width: 0;
-      gap: .75rem;
+    .filters .sel {
+      flex: 1 1 110px;
+      min-width: 80px;
+      max-width: 160px;
+    }
+
+    @media (max-width: 900px) {
+      .btn-menu-toggle {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .filters .sel {
+        flex: 1 1 calc(50% - 0.25rem);
+        max-width: none;
+      }
     }
 
     .filter-banner {
@@ -399,6 +500,22 @@
       color: var(--text);
     }
 
+    .light .filters .sel:hover,
+    .light #search:hover,
+    .light .inp:hover,
+    .light .cinp:hover {
+      border-color: rgba(15, 23, 42, 0.25);
+    }
+
+    .light .filters .sel:focus,
+    .light #search:focus,
+    .light .inp:focus,
+    .light .cinp:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 10px rgba(200, 168, 75, 0.15);
+      outline: none;
+    }
+
     .light .btn-ghost {
       color: var(--text-s);
       border-color: rgba(15, 23, 42, .12);
@@ -439,14 +556,13 @@
     }
 
     .light .ni:hover {
-      background: rgba(15, 23, 42, .05);
-      border-left-color: var(--gold-bds);
+      background: rgba(15, 23, 42, .04);
     }
 
     .light .ni.active {
       color: var(--gold);
-      background: rgba(245, 158, 11, .12);
-      border-left-color: var(--gold);
+      background: rgba(200, 168, 75, .12);
+      border: 1px solid rgba(200, 168, 75, .25) !important;
     }
 
     .light .sb-foot strong {
@@ -527,27 +643,28 @@
     #search {
       width: 100%;
       background: var(--s3);
-      border: 1px solid var(--gold-bd);
+      border: 1px solid rgba(255, 255, 255, 0.06);
       border-radius: var(--rs);
       color: var(--text);
       font-size: 13px;
       padding: 8px 11px 8px 35px;
       outline: none;
-      transition: border-color .18s
+      transition: all .2s ease;
     }
 
     #search::placeholder {
-      color: var(--text-m)
+      color: var(--text-m);
     }
 
     #search:focus {
-      border-color: var(--gold-d);
-      background: var(--s4)
+      border-color: var(--gold);
+      background: var(--s4);
+      box-shadow: 0 0 12px rgba(200, 168, 75, 0.15);
     }
 
     .sel {
       background: var(--s3);
-      border: 1px solid var(--gold-bd);
+      border: 1px solid rgba(255, 255, 255, 0.06);
       border-radius: var(--rs);
       color: var(--text-s);
       font-size: 13px;
@@ -558,17 +675,25 @@
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23A8A8C0' opacity='.5'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 10px center;
-      transition: border-color .18s
+      transition: all .2s ease;
+    }
+
+    .sel:hover {
+      border-color: rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text);
     }
 
     .sel:focus {
-      border-color: var(--gold-d);
-      outline: none
+      border-color: var(--gold);
+      box-shadow: 0 0 10px rgba(200, 168, 75, 0.12);
+      color: var(--text);
+      outline: none;
     }
 
     .sel option {
       background: var(--opt-bg);
-      color: var(--text)
+      color: var(--text);
     }
 
     /* BUTTONS */
@@ -683,7 +808,7 @@
       min-height: 0;
       overflow-y: auto;
       width: 100%;
-      padding: 1rem 1.25rem 1.25rem;
+      padding: 1rem 1.5rem 1.5rem;
     }
 
     .main-body {
@@ -706,13 +831,15 @@
       flex-direction: column;
       gap: 1rem;
       position: relative;
-      height: 100%;
       max-height: none;
       min-height: 0;
       overflow: hidden;
       z-index: 1;
       box-shadow: 0 20px 45px rgba(0,0,0,.08);
       transition: border-color .2s, box-shadow .15s;
+      margin-top: 1rem;
+      margin-bottom: 1.25rem;
+      margin-right: 1.25rem;
     }
 
     .cart-panel.hide {
@@ -756,6 +883,12 @@
       padding: 1rem;
       display: grid;
       gap: .65rem;
+    }
+
+    .cart-panel .cart-summary > div {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
     .cart-panel .cart-head h3 {
@@ -846,6 +979,7 @@
         width: 100%;
         position: relative;
         max-height: none;
+        margin: 1rem 0; /* Add spacing in mobile view */
       }
     }
 
@@ -891,20 +1025,44 @@
 
     .product-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 0.85rem;
-      padding: 0 0 0.85rem;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.5rem;
+      padding: 1.5rem;
+    }
+
+    @media (max-width: 1280px) {
+      .product-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .product-card {
       background: var(--s2);
       border: 1px solid var(--gold-bd);
       border-radius: var(--r);
-      padding: 0.85rem;
+      padding: 1.15rem;
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
-      min-height: 210px;
+      gap: 0.9rem;
+      min-height: 220px;
       box-shadow: 0 14px 32px rgba(0, 0, 0, .08);
       transition: border-color .2s, transform .15s, box-shadow .15s;
     }
@@ -1043,20 +1201,39 @@
     }
 
     .sc {
-      background: var(--s2);
-      border: 1px solid var(--gold-bd);
-      border-radius: var(--r);
-      padding: 1.25rem 1.4rem;
+      background: linear-gradient(135deg, rgba(255,255,255,0.015) 0%, rgba(255,255,255,0.005) 100%), var(--s2);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 14px;
+      padding: 1.1rem 1.25rem;
       position: relative;
       overflow: hidden;
-      transition: border-color .2s, transform .15s, box-shadow .15s;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, .06);
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, .1), inset 0 1px 0 rgba(255,255,255,0.04);
+      display: grid;
+      grid-template-areas:
+        "label icon"
+        "value icon"
+        "subtitle subtitle";
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 2px;
     }
 
     .sc:hover {
-      border-color: var(--gold-bds);
-      transform: translateY(-2px);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, .08);
+      border-color: rgba(212, 175, 55, 0.28);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .28), 0 0 15px rgba(212, 175, 55, 0.06);
+    }
+
+    .light .sc {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, .06);
+      box-shadow: 0 4px 18px rgba(15, 23, 42, .03);
+    }
+    
+    .light .sc:hover {
+      border-color: rgba(212, 175, 55, 0.4);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, .06);
     }
 
     .sc::before {
@@ -1068,57 +1245,126 @@
       height: 1px;
       background: linear-gradient(90deg, transparent, var(--gold), transparent);
       opacity: 0;
-      transition: opacity .3s
+      transition: opacity .3s;
     }
 
     .sc:hover::before {
-      opacity: .5
+      opacity: .6;
     }
 
     .si {
-      width: 33px;
-      height: 33px;
-      border-radius: 9px;
-      background: var(--gold-bg);
-      border: 1px solid var(--gold-bd);
+      grid-area: icon;
+      align-self: center;
+      justify-self: flex-end;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.15);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: .85rem
+      margin-left: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .sc:hover .si {
+      transform: scale(1.08) rotate(3deg);
     }
 
     .si svg {
-      width: 16px;
-      height: 16px;
-      color: var(--gold)
+      width: 18px;
+      height: 18px;
+      color: var(--gold);
+    }
+
+    /* Cores customizadas de ícones */
+    .si-blue {
+      background: rgba(9, 132, 227, 0.08) !important;
+      border-color: rgba(9, 132, 227, 0.18) !important;
+    }
+    .si-blue svg {
+      color: #0984e3 !important;
+    }
+    .sc:hover .si-blue {
+      box-shadow: 0 0 12px rgba(9, 132, 227, 0.25);
+    }
+
+    .si-green {
+      background: rgba(46, 204, 113, 0.08) !important;
+      border-color: rgba(46, 204, 113, 0.18) !important;
+    }
+    .si-green svg {
+      color: #2ecc71 !important;
+    }
+    .sc:hover .si-green {
+      box-shadow: 0 0 12px rgba(46, 204, 113, 0.25);
+    }
+
+    .si-red {
+      background: rgba(231, 76, 60, 0.08) !important;
+      border-color: rgba(231, 76, 60, 0.18) !important;
+    }
+    .si-red svg {
+      color: #e74c3c !important;
+    }
+    .sc:hover .si-red {
+      box-shadow: 0 0 12px rgba(231, 76, 60, 0.25);
+    }
+
+    .si-gold {
+      background: rgba(212, 175, 55, 0.08) !important;
+      border-color: rgba(212, 175, 55, 0.18) !important;
+    }
+    .si-gold svg {
+      color: var(--gold) !important;
+    }
+    .sc:hover .si-gold {
+      box-shadow: 0 0 12px rgba(212, 175, 55, 0.25);
     }
 
     .sl {
+      grid-area: label;
       font-size: 10px;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
       color: var(--text-m);
-      margin-bottom: .25rem;
-      font-weight: 500
+      font-weight: 600;
+      margin-bottom: 4px;
     }
 
     .sv {
-      font-family: 'Elms Sans', sans-serif;
-      font-size: 30px;
-      font-weight: 600;
+      grid-area: value;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 24px;
+      font-weight: 700;
       color: var(--text);
-      line-height: 1
+      line-height: 1.15;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.15);
     }
 
     .sv.sm {
-      font-size: 19px;
-      margin-top: 2px
+      font-size: 18px;
+      margin-top: 1px;
     }
 
     .ss {
+      grid-area: subtitle;
       font-size: 11px;
       color: var(--text-m);
-      margin-top: .25rem
+      margin-top: 8px;
+      font-family: 'Lato', sans-serif;
+      font-weight: 300;
+    }
+
+    .ss.text-warn {
+      color: var(--warn) !important;
+      font-weight: 500;
+    }
+
+    .ss.text-err {
+      color: var(--err) !important;
+      font-weight: 500;
     }
 
     /* SECTION */
@@ -1626,16 +1872,18 @@
     }
 
     .scard {
-      background: var(--s2);
+      background: linear-gradient(135deg, rgba(255,255,255,0.015) 0%, rgba(255,255,255,0.005) 100%), var(--s2);
       border: 1px solid var(--gold-bd);
-      border-radius: var(--r);
+      border-radius: 14px;
       padding: 1.25rem;
-      transition: border-color .2s, transform .15s
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, .08);
     }
 
     .scard:hover {
-      border-color: var(--gold-bds);
-      transform: translateY(-2px)
+      border-color: rgba(212, 175, 55, 0.35);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, .25), 0 0 15px rgba(212, 175, 55, 0.05);
     }
 
     .scard-hd {
@@ -1922,26 +2170,32 @@
     }
 
     .config-header {
-      display: grid;
-      gap: .25rem;
-      padding: .3rem .95rem .4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: .6rem .95rem .8rem;
       border-bottom: 1px solid rgba(255,255,255,.08);
       width: 100%;
       max-width: 100%;
     }
 
     .config-badge {
-      width: 48px;
-      height: 48px;
-      min-width: 48px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      font-size: 20px;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-size: 18px;
       font-weight: 700;
-      background: linear-gradient(135deg, var(--gold), var(--gold-l));
-      color: #120D00;
-      box-shadow: 0 10px 18px rgba(200, 168, 75, .12);
+      background: rgba(200, 168, 75, 0.12);
+      color: var(--gold-l);
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 4px 12px rgba(200, 168, 75, 0.15);
     }
 
     .config-title {
@@ -2680,60 +2934,134 @@
 
     .ntf {
       position: fixed;
-      top: 1.25rem;
+      bottom: 4rem;
       right: 1.25rem;
       z-index: 2000;
       display: flex;
-      flex-direction: column;
-      gap: 8px
+      flex-direction: column-reverse;
+      gap: 8px;
+      pointer-events: none;
     }
 
     .n {
-      padding: .75rem 1rem;
-      border-radius: var(--rm);
+      padding: 0.85rem 1.15rem;
+      border-radius: 12px;
       font-size: 13px;
-      font-weight: 500;
       display: grid;
-      grid-template-columns: min-content 1fr;
-      gap: .75rem;
+      grid-template-columns: auto 1fr;
+      gap: 0.85rem;
       align-items: center;
-      animation: nfi .3s ease;
-      box-shadow: 0 8px 30px rgba(0, 0, 0, .4);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      pointer-events: auto;
+      background: rgba(17, 17, 24, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #fff;
+      min-width: 280px;
+      max-width: 380px;
+      animation: nfi .3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transition: all 0.2s;
+    }
+
+    .light .n {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      color: #1e293b;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .n.closing {
+      animation: nfo .25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
     }
 
     .n-i {
-      font-size: 1rem;
-      line-height: 1;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: bold;
+      flex-shrink: 0;
     }
 
     .n-body strong {
       display: block;
-      font-weight: 700;
+      font-weight: 600;
       margin-bottom: 2px;
+      font-size: 13.5px;
+      color: #fff;
+    }
+
+    .light .n-body strong {
+      color: #0f172a;
     }
 
     .n-body span {
       display: block;
-      font-size: 12.8px;
-      color: inherit;
+      font-size: 12px;
+      color: var(--text-s);
+      line-height: 1.4;
     }
 
+    .light .n-body span {
+      color: #64748b;
+    }
+
+    /* Success state */
     .n-ok {
-      background: var(--n-ok-bg);
-      border: 1px solid var(--ok-bd);
-      color: var(--ok);
+      border-left: 4px solid #4ade80;
+    }
+    .light .n-ok {
+      border-left: 4px solid #166534;
+    }
+    .n-ok .n-i {
+      background: rgba(74, 222, 128, 0.12);
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.25);
+    }
+    .light .n-ok .n-i {
+      background: rgba(22, 101, 52, 0.08);
+      color: #166534;
+      border: 1px solid rgba(22, 101, 52, 0.15);
     }
 
+    /* Error state */
     .n-err {
-      background: var(--n-err-bg);
-      border: 1px solid var(--err-bd);
-      color: var(--err)
+      border-left: 4px solid #f87171;
+    }
+    .light .n-err {
+      border-left: 4px solid #b91c1c;
+    }
+    .n-err .n-i {
+      background: rgba(248, 113, 113, 0.12);
+      color: #f87171;
+      border: 1px solid rgba(248, 113, 113, 0.25);
+    }
+    .light .n-err .n-i {
+      background: rgba(185, 28, 28, 0.08);
+      color: #b91c1c;
+      border: 1px solid rgba(185, 28, 28, 0.15);
     }
 
+    /* Info state */
     .n-info {
-      background: var(--n-info-bg);
-      border: 1px solid var(--gold-bd);
-      color: var(--gold-l)
+      border-left: 4px solid var(--gold);
+    }
+    .light .n-info {
+      border-left: 4px solid #b58d3d;
+    }
+    .n-info .n-i {
+      background: rgba(200, 168, 75, 0.12);
+      color: var(--gold-l);
+      border: 1px solid rgba(200, 168, 75, 0.25);
+    }
+    .light .n-info .n-i {
+      background: rgba(200, 168, 75, 0.10);
+      color: #b58d3d;
+      border: 1px solid rgba(200, 168, 75, 0.20);
     }
 
     @keyframes fi {
@@ -2761,30 +3089,55 @@
     @keyframes nfi {
       from {
         opacity: 0;
-        transform: translateY(-10px);
+        transform: translateX(30px);
       }
-
       to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translateX(0);
       }
     }
 
-    @keyframes nfi {
+    @keyframes nfo {
       from {
-        opacity: 0;
-        transform: translateX(20px)
-      }
-
-      to {
         opacity: 1;
-        transform: translateX(0)
+        transform: translateX(0);
+      }
+      to {
+        opacity: 0;
+        transform: translateX(40px);
       }
     }
 
     @media(max-width:900px) {
       .sidebar {
-        display: none
+        position: fixed;
+        top: 0;
+        bottom: 0;
+        left: -220px; /* Hide offscreen */
+        width: 220px;
+        min-width: 220px;
+        z-index: 1200;
+        transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        display: flex !important; /* Override default hide */
+        box-shadow: 15px 0 40px rgba(0, 0, 0, 0.5);
+      }
+
+      .sidebar.open {
+        transform: translateX(220px);
+      }
+
+      .sidebar-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.65);
+        backdrop-filter: blur(3px);
+        z-index: 1100;
+        animation: fi 0.2s ease;
+      }
+
+      .sidebar-backdrop.show {
+        display: block;
       }
 
       .g4 {
@@ -2819,7 +3172,9 @@
       align-items: center;
       min-height: 100vh;
       width: 100vw;
-      background: #000000;
+      background:
+        linear-gradient(135deg, rgba(0,0,0,0.38) 0%, rgba(5,3,15,0.28) 50%, rgba(0,0,0,0.42) 100%),
+        url('assets/nossa-senhora.png') center center / cover no-repeat;
       position: fixed;
       inset: 0;
       z-index: 9999;
@@ -2828,15 +3183,22 @@
       font-family: 'Lato', sans-serif;
     }
 
+    #dove-canvas {
+      display: none; /* hidden: background image is the focus */
+    }
+
     .login-card {
       width: 100%;
       max-width: 420px;
-      background: #0a0a0a;
-      border: 1.5px solid #d4af6a;
-      border-radius: 16px;
+      background: rgba(6, 5, 12, 0.82);
+      backdrop-filter: blur(18px) saturate(1.4);
+      -webkit-backdrop-filter: blur(18px) saturate(1.4);
+      border: 1px solid rgba(212, 175, 106, 0.35);
+      border-radius: 20px;
       padding: 2.5rem 2rem 2rem;
       position: relative;
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.8);
+      z-index: 10001;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(212,175,106,0.08) inset;
       animation: si .35s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
@@ -2963,6 +3325,16 @@
     .login-card input[type="password"]:focus {
       border-color: #f0c94d;
       background: #161616;
+    }
+
+    /* Evita que o preenchimento automático do navegador mude o fundo para branco/azul */
+    .login-card input:-webkit-autofill,
+    .login-card input:-webkit-autofill:hover,
+    .login-card input:-webkit-autofill:focus,
+    .login-card input:-webkit-autofill:active {
+      -webkit-box-shadow: 0 0 0 30px #111111 inset !important;
+      -webkit-text-fill-color: #ffffff !important;
+      transition: background-color 5000s ease-in-out 0s;
     }
 
     .login-card .forgot {
@@ -3184,13 +3556,434 @@
     .login-card.shake {
       animation: shake 0.4s ease;
     }
+
+    /* MODERN PRODUCT DETAILS VIEW */
+    .prod-view-layout {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .prod-view-image-container {
+      width: 100%;
+      aspect-ratio: 1/1;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(200, 168, 75, 0.12), rgba(8, 8, 16, 0.95));
+      border: 1.5px solid var(--gold-bd);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(200, 168, 75, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .prod-view-image-container:hover {
+      border-color: var(--gold-bds);
+      box-shadow: 0 15px 40px rgba(200, 168, 75, 0.15), inset 0 0 20px rgba(200, 168, 75, 0.2);
+    }
+
+    .prod-view-avatar {
+      font-family: 'Cinzel', serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--gold);
+      text-shadow: 0 0 25px rgba(200, 168, 75, 0.45);
+      letter-spacing: 2px;
+      z-index: 2;
+    }
+
+    .prod-view-image-glow {
+      position: absolute;
+      inset: -50%;
+      background: radial-gradient(circle, rgba(200, 168, 75, 0.08) 0%, transparent 60%);
+      z-index: 1;
+      pointer-events: none;
+      animation: rotateGlow 20s linear infinite;
+    }
+
+    @keyframes rotateGlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .prod-view-main-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .prod-view-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .prod-view-cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--gold-bg);
+      border: 1.2px solid var(--gold-bd);
+      color: var(--gold-l);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .prod-view-desc-box {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 0.85rem 1.1rem;
+      color: var(--text-s);
+      font-size: 13.5px;
+      line-height: 1.6;
+      margin: 0.25rem 0 0.5rem;
+      max-height: 100px;
+      overflow-y: auto;
+    }
+
+    .prod-view-details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+    }
+
+    .prod-view-detail-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1.2px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      transition: all 0.2s ease;
+    }
+
+    .prod-view-detail-card:hover {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--gold-bd);
+    }
+
+    .prod-view-detail-card .detail-icon {
+      font-size: 20px;
+      color: var(--gold-l);
+      background: var(--gold-bg);
+      border: 1.2px solid var(--gold-bd);
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: inset 0 0 5px rgba(200, 168, 75, 0.1);
+    }
+
+    .prod-view-detail-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .prod-view-detail-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--text-m);
+      font-weight: 600;
+    }
+
+    .prod-view-detail-value {
+      font-size: 13.5px;
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .prod-view-detail-value.text-gold {
+      color: var(--gold-l);
+    }
+
+    @media (max-width: 680px) {
+      .prod-view-layout {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+      .prod-view-image-container {
+        max-width: 200px;
+      }
+      .prod-view-details-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Light mode support for Product Details */
+    .light .prod-view-detail-card,
+    .light .prod-view-desc-box {
+      background: rgba(15, 23, 42, 0.02);
+      border-color: rgba(15, 23, 42, 0.06);
+    }
+
+    .light .prod-view-detail-card:hover {
+      background: rgba(15, 23, 42, 0.04);
+      border-color: var(--gold-bd);
+    }
+
+    .light .prod-view-image-container {
+      background: linear-gradient(135deg, rgba(200, 168, 75, 0.08), rgba(255, 255, 255, 0.95));
+      border-color: var(--gold-bd);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05), inset 0 0 15px rgba(200, 168, 75, 0.05);
+    }
+    /* View Transitions custom overrides for circular reveal */
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+    
+    ::view-transition-old(root) {
+      z-index: 1;
+    }
+    ::view-transition-new(root) {
+      z-index: 9999;
+    }
   </style>
 </head>
 
 <body>
 
+  <!-- PRELOADER PREMIUM -->
+  <script>
+    (function() {
+      const style = document.createElement('style');
+      style.id = 'video-preloader-styles';
+      style.textContent = `
+        .preloader-overlay {
+          position: fixed;
+          top: 0; left: 0;
+          width: 100vw; height: 100vh;
+          background:
+            linear-gradient(180deg, rgba(2,1,8,0.72) 0%, rgba(4,2,14,0.5) 50%, rgba(2,1,8,0.78) 100%),
+            url('assets/nossa-senhora.png') center center / cover no-repeat;
+          z-index: 999999;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          font-family: 'Cinzel', Georgia, serif;
+          color: #fff;
+          overflow: hidden;
+          transition: opacity 1.1s cubic-bezier(0.25,1,0.5,1), visibility 1.1s;
+        }
+        .preloader-overlay.fade-out { opacity:0; visibility:hidden; }
+
+        .preloader-canvas {
+          position:absolute; inset:0;
+          width:100%; height:100%;
+          pointer-events:none; z-index:1;
+        }
+
+        .preloader-container {
+          position:relative; z-index:2;
+          display:flex; flex-direction:column;
+          align-items:center; text-align:center;
+        }
+
+        .preloader-halo {
+          position:relative; width:112px; height:112px;
+          margin-bottom:32px;
+          display:flex; align-items:center; justify-content:center;
+        }
+        .preloader-halo::before,
+        .preloader-halo::after {
+          content:''; position:absolute; border-radius:50%;
+          border:1px solid rgba(212,175,55,0.22);
+          animation:halo-pulse 2.8s ease-in-out infinite;
+        }
+        .preloader-halo::before { inset:-16px; animation-delay:0s; }
+        .preloader-halo::after  { inset:-32px; animation-delay:0.6s; }
+        @keyframes halo-pulse {
+          0%,100%{ opacity:.4; transform:scale(1); }
+          50%    { opacity:1;  transform:scale(1.07); }
+        }
+
+        .preloader-logo-circle {
+          width:112px; height:112px; border-radius:50%;
+          border:1.5px solid rgba(212,175,55,0.6);
+          background: radial-gradient(circle at 38% 32%, rgba(212,175,55,0.18), rgba(5,3,15,0.92) 68%);
+          box-shadow: 0 0 0 1px rgba(212,175,55,0.08) inset, 0 0 40px rgba(212,175,55,0.28), 0 0 80px rgba(212,175,55,0.12);
+          display:flex; align-items:center; justify-content:center;
+          animation:logo-glow 3s ease-in-out infinite;
+        }
+        @keyframes logo-glow {
+          0%,100%{ box-shadow:0 0 40px rgba(212,175,55,.28), 0 0 80px rgba(212,175,55,.12); }
+          50%    { box-shadow:0 0 65px rgba(212,175,55,.5),  0 0 130px rgba(212,175,55,.22); }
+        }
+        .preloader-logo-circle svg {
+          width:52px; height:52px; stroke:#d4af37;
+          filter:drop-shadow(0 0 8px rgba(212,175,55,0.75));
+        }
+
+        .preloader-eyebrow {
+          font-family:'Lato',sans-serif; font-size:10px; font-weight:400;
+          letter-spacing:.36em; color:rgba(212,175,55,0.72);
+          text-transform:uppercase; margin:0 0 10px;
+          opacity:0; transform:translateY(12px);
+          animation:txt-rise .9s cubic-bezier(.34,1.56,.64,1) .8s forwards;
+        }
+        .preloader-title {
+          font-size:24px; font-weight:700; letter-spacing:.13em;
+          color:#e8c96a; margin:0 0 6px;
+          text-shadow:0 2px 20px rgba(212,175,55,.4);
+          opacity:0; transform:translateY(14px);
+          animation:txt-rise .9s cubic-bezier(.34,1.56,.64,1) 1s forwards;
+        }
+        .preloader-subtitle {
+          font-size:50px; font-weight:600; letter-spacing:.04em;
+          color:#fff; margin:0 0 16px;
+          text-shadow:0 4px 30px rgba(0,0,0,.55);
+          opacity:0; transform:translateY(14px);
+          animation:txt-rise .9s cubic-bezier(.34,1.56,.64,1) 1.15s forwards;
+        }
+        .preloader-divider {
+          width:64px; height:1px;
+          background:linear-gradient(to right,transparent,#d4af37,transparent);
+          margin:0 auto 14px;
+          opacity:0; animation:txt-rise .7s ease 1.35s forwards;
+        }
+        .preloader-location {
+          font-family:'Lato',sans-serif; font-size:12.5px; font-weight:300;
+          letter-spacing:.05em; color:rgba(255,255,255,.62);
+          margin:0 0 48px; line-height:1.65; max-width:300px;
+          opacity:0; animation:txt-rise .7s ease 1.5s forwards;
+        }
+        @keyframes txt-rise { to{ opacity:1; transform:translateY(0); } }
+
+        .preloader-bar-wrap {
+          width:210px; height:2px;
+          background:rgba(255,255,255,.08);
+          border-radius:2px; overflow:hidden;
+          opacity:0; animation:txt-rise .5s ease 1.8s forwards;
+        }
+        .preloader-bar {
+          height:100%; width:0%;
+          background:linear-gradient(90deg,#7a5c08,#d4af37,#f8e8a0,#d4af37);
+          background-size:200% 100%; border-radius:2px;
+          animation:bar-fill 3.2s cubic-bezier(.4,0,.2,1) 1.8s forwards,
+                    shimmer 1.5s linear 2s infinite;
+          box-shadow:0 0 10px rgba(212,175,55,.65);
+        }
+        @keyframes bar-fill { to{ width:100%; } }
+        @keyframes shimmer  { to{ background-position:-200% 0; } }
+
+        .preloader-footer {
+          position:absolute; bottom:38px;
+          font-family:'Lato',sans-serif; font-size:11px;
+          letter-spacing:.18em; color:rgba(212,175,55,.55);
+          opacity:0; animation:txt-rise .7s ease 2.2s forwards;
+        }
+      `;
+      document.head.appendChild(style);
+
+      const preloaderDiv = document.createElement('div');
+      preloaderDiv.id = 'preloader';
+      preloaderDiv.className = 'preloader-overlay';
+      preloaderDiv.innerHTML = `
+        <canvas id="preloader-canvas" class="preloader-canvas"></canvas>
+        <div class="preloader-container">
+          <div class="preloader-halo">
+            <div class="preloader-logo-circle">
+              <svg viewBox="0 0 100 100" fill="none" stroke-linecap="round">
+                <line x1="50" y1="18" x2="50" y2="82" stroke-width="3.5"/>
+                <line x1="26" y1="40" x2="74" y2="40" stroke-width="3.5"/>
+              </svg>
+            </div>
+          </div>
+          <p class="preloader-eyebrow">Paróquia Nossa Senhora</p>
+          <h1 class="preloader-title">CAIXA BOMBONIERE</h1>
+          <h2 class="preloader-subtitle">15° EJC</h2>
+          <div class="preloader-divider"></div>
+          <p class="preloader-location">Medianeira de Todas as Graças</p>
+          <div class="preloader-bar-wrap">
+            <div class="preloader-bar"></div>
+          </div>
+        </div>
+        <div class="preloader-footer">Que Deus abençoe este encontro †</div>
+      `;
+      document.body.insertBefore(preloaderDiv, document.body.firstChild);
+
+      // Floating golden particles
+      const canvas = document.getElementById('preloader-canvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        let W = canvas.width = window.innerWidth;
+        let H = canvas.height = window.innerHeight;
+        window.addEventListener('resize', () => { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; });
+
+        const pts = Array.from({length:80}, () => ({
+          x: Math.random() * W, y: Math.random() * H,
+          r: Math.random() * 1.8 + 0.3,
+          a: Math.random() * 0.5 + 0.1,
+          vy: -(Math.random() * 0.3 + 0.07),
+          vx: (Math.random() - 0.5) * 0.1,
+          ph: Math.random() * Math.PI * 2,
+          ps: Math.random() * 0.012 + 0.007,
+        }));
+
+        function animatePreloader() {
+          if (!document.getElementById('preloader') || document.getElementById('preloader').classList.contains('fade-out')) return;
+          ctx.clearRect(0, 0, W, H);
+          pts.forEach(p => {
+            p.x += p.vx; p.y += p.vy; p.ph += p.ps;
+            if (p.y < -5) { p.y = H + 5; p.x = Math.random() * W; }
+            const a = p.a * (0.45 + 0.55 * Math.sin(p.ph));
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(212,175,55,${a})`;
+            ctx.fill();
+          });
+          requestAnimationFrame(animatePreloader);
+        }
+        animatePreloader();
+      }
+
+      const startTime = Date.now();
+      const duration = 3500;
+      window.preloaderDone = false;
+
+      const interval = setInterval(() => {
+        const elapsed = Date.now() - startTime;
+        if (elapsed >= duration) {
+          clearInterval(interval);
+          window.preloaderDone = true;
+          checkAndHidePreloader();
+        }
+      }, 50);
+
+      window.checkAndHidePreloader = function() {
+        if (window.preloaderDone && window.dbLoaded) {
+          const preloader = document.getElementById('preloader');
+          if (preloader) {
+            preloader.classList.add('fade-out');
+            setTimeout(() => preloader.remove(), 1100);
+          }
+        }
+      };
+    })();
+  </script>
+
   <!-- LOGIN SCREEN -->
   <div class="login-wrapper" id="login-wrapper">
+    <canvas id="dove-canvas"></canvas>
     <div class="login-card">
       <!-- Status Badge -->
       <div class="login-status-badge local" id="login-status-badge">
@@ -3241,8 +4034,9 @@
           </div>
         </div>
 
+
         <div id="login-error" class="login-error"></div>
-        <div id="login-debug" style="margin-top:8px;padding:8px;border-radius:6px;background:#0b0b0b;color:#ffd883;white-space:pre-wrap;font-family:monospace;font-size:12px;display:none;">DEBUG</div>
+
 
         <div style="display:flex;gap:8px;margin-top:10px;">
           <button type="submit" class="btn-login">Entrar</button>
@@ -3287,11 +4081,16 @@
   </div>
 
   <div class="layout" id="app-layout" style="display:none">
+    <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="toggleSidebar()"></div>
 
     <!-- SIDEBAR -->
     <aside class="sidebar">
-      <div class="sb-brand">
-        <div class="sb-name">Meu <em>Estoque</em></div>
+      <div class="sb-brand" style="display: flex; align-items: center; gap: 10px; padding: 1.25rem 1.1rem; border-bottom: 1px solid rgba(255,255,255,0.06);">
+        <div id="sb-company-logo" class="company-avatar-circle" style="font-family: 'Cinzel', serif; width: 34px; height: 34px; font-size: 0.95rem; border-radius: 8px; background: rgba(200, 168, 75, 0.15); border: 1.5px solid var(--gold); display: flex; align-items: center; justify-content: center; color: var(--gold); font-weight: bold; flex-shrink: 0; overflow: hidden;">✝</div>
+        <div style="min-width: 0;">
+          <div class="sb-name" id="sb-brand-name" style="font-size: 14px; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.2;">Meu Estoque</div>
+          <div style="font-size: 9.5px; color: var(--gold); font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 1px; line-height: 1;">15° EJC</div>
+        </div>
       </div>
       <nav class="sb-nav">
         <div class="sb-sec">Principal</div>
@@ -3342,12 +4141,37 @@
           Relatórios
         </div>
         <div class="sb-sec" style="margin-top:.6rem">Sistema</div>
-        <div class="ni" onclick="goPage('configuracoes',this)">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-            <circle cx="12" cy="12" r="3" />
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14" />
-          </svg>
-          Configurações
+        <div style="width: 100%;">
+          <div class="ni" id="ni-configuracoes" onclick="goPage('configuracoes',this)" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+            <div style="display: flex; align-items: center; gap: 9px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="3" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14" />
+              </svg>
+              Configurações
+            </div>
+            <svg id="config-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width: 11px; height: 11px; opacity: 0.6; transition: transform 0.2s; margin-left: auto;">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </div>
+          <div class="sidebar-submenu" id="configuracoes-submenu" style="display: none;">
+            <div class="ni sub-item" id="sub-perfil" onclick="goConfigTab('perfil')">
+              <span class="sub-item-icon" style="background: rgba(168, 85, 247, 0.12); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.2);">👤</span>
+              Perfil & Empresa
+            </div>
+            <div class="ni sub-item" id="sub-alertas" onclick="goConfigTab('alertas')">
+              <span class="sub-item-icon" style="background: rgba(234, 179, 8, 0.12); color: #facc15; border: 1px solid rgba(234, 179, 8, 0.2);">🔔</span>
+              Alertas
+            </div>
+            <div class="ni sub-item" id="sub-sistema" onclick="goConfigTab('sistema')">
+              <span class="sub-item-icon" style="background: rgba(156, 163, 175, 0.12); color: #d1d5db; border: 1px solid rgba(156, 163, 175, 0.2);">⚙️</span>
+              Sistema & Dados
+            </div>
+            <div class="ni sub-item" id="sub-sobre" onclick="goConfigTab('sobre')">
+              <span class="sub-item-icon" style="background: rgba(59, 130, 246, 0.12); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.2);">ℹ️</span>
+              Sobre
+            </div>
+          </div>
         </div>
         <div class="sb-sec" style="margin-top:.6rem">Acesso</div>
         <div class="ni" onclick="handleLogout()">
@@ -3365,20 +4189,29 @@
     <!-- MAIN -->
     <main class="main">
       <div class="topbar">
-            <div class="tb-l">
-          <span class="pg-ttl" id="pg-ttl">Estoque</span>
-          <div class="sw" id="sw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8" />
-              <path d="m21 21-4.35-4.35" />
-            </svg><input type="text" id="search" placeholder="Buscar produto, código…" oninput="render()" /></div>
+        <div class="topbar-main">
+          <div class="topbar-brand-search">
+            <button class="btn-menu-toggle" id="menu-toggle-btn" onclick="toggleSidebar()" aria-label="Abrir menu">
+              <i class="ti ti-menu-2"></i>
+            </button>
+            <span class="pg-ttl" id="pg-ttl">Estoque</span>
+            <div class="sw" id="sw"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.35-4.35" />
+              </svg><input type="text" id="search" placeholder="Buscar produto, código…" oninput="render()" /></div>
+          </div>
+          <div class="topbar-actions">
+            <div id="tba" style="display: inline-flex;"></div>
+            <button class="btn btn-ghost btn-sm theme-btn" id="theme-toggle" onclick="toggleTheme(event)" title="Alternar tema">☀</button>
+          </div>
+        </div>
+        <div class="filters" id="toolbar-filters">
           <select class="sel" id="fs" onchange="render()">
             <option value="">Todos</option>
             <option value="ok">Em estoque</option>
             <option value="low">Baixo</option>
             <option value="out">Sem estoque</option>
           </select>
-        </div>
-        <div class="filters" id="toolbar-filters">
           <select class="sel" id="sup-filter" onchange="applyFilter()">
             <option value="">Fornecedor</option>
           </select>
@@ -3402,10 +4235,6 @@
             <option value="20">20 por página</option>
           </select>
         </div>
-        <div class="topbar-actions">
-          <button class="btn btn-ghost btn-sm theme-btn" id="theme-toggle" onclick="toggleTheme()" title="Alternar tema">☀</button>
-        </div>
-        <div id="tba"></div>
       </div>
       <div class="main-body">
         <div class="content" id="content"></div>
@@ -3424,32 +4253,35 @@
   <div class="overlay" id="overlay" style="display:none" onclick="ocl(event)">
     <div class="modal" id="modal"></div>
   </div>
+
+  <!-- CONFIRM OVERLAY -->
+  <div id="confirm-overlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); backdrop-filter:blur(8px); z-index:9999999; align-items:center; justify-content:center; padding:1.5rem;">
+    <div id="confirm-modal" style="background:#121216; border:1px solid rgba(255,255,255,0.08); border-radius:14px; padding:1.5rem; width:100%; max-width:400px; box-shadow:0 20px 40px rgba(0,0,0,0.6); display:flex; flex-direction:column; gap:1.25rem;">
+      <div>
+        <h3 id="confirm-title" style="font-family:'Cinzel',serif; font-size:1.15rem; color:var(--gold); margin:0 0 0.5rem 0; letter-spacing:0.5px;">Confirmar Ação</h3>
+        <p id="confirm-message" style="font-family:'Lato',sans-serif; font-size:0.875rem; color:rgba(255,255,255,0.75); margin:0; line-height:1.5;"></p>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:0.75rem;">
+        <button id="confirm-btn-cancel" class="btn btn-ghost btn-sm" style="padding:6px 14px; font-size:12px; height:auto; min-height:auto; width:auto; border-radius:8px;">Cancelar</button>
+        <button id="confirm-btn-ok" class="btn btn-sm" style="padding:6px 14px; font-size:12px; height:auto; min-height:auto; width:auto; min-width:90px; border-radius:8px;"></button>
+      </div>
+    </div>
+  </div>
   <input type="file" id="json-restore-file" accept="application/json" style="display:none" onchange="handleJsonRestore(event)" />
+  <input type="file" id="csv-import-file" accept=".csv" style="display:none" onchange="handleCSVImport(event)" />
 
   <script>
     /* ══ STATE ══ */
-    let products = [
-      { id: 'MEU-001', name: 'Cabo USB-C 2m', cat: 'Eletrônicos', desc: 'Carregamento rápido 100W, transferência 3.0', supplier: 'TechLine Dist.', price: 24.90, stock: 45, min: 10 },
-      { id: 'MEU-002', name: 'Mouse sem fio', cat: 'Periféricos', desc: 'Óptico 2.4GHz, receptor nano USB, 1600 DPI', supplier: 'Periféricos BR', price: 89.90, stock: 8, min: 15 },
-      { id: 'MEU-003', name: 'Teclado mecânico', cat: 'Periféricos', desc: 'Compacto 75%, switch blue, retroiluminado', supplier: 'Periféricos BR', price: 249.00, stock: 0, min: 5 },
-      { id: 'MEU-004', name: 'Monitor 24" Full HD', cat: 'Monitores', desc: 'IPS 144Hz, 1ms, HDR400, HDMI e DisplayPort', supplier: 'Display Corp.', price: 899.00, stock: 12, min: 3 },
-      { id: 'MEU-005', name: 'Headset gamer', cat: 'Áudio', desc: '7.1 surround virtual, microfone retrátil USB', supplier: 'AudioMax Imp.', price: 179.00, stock: 23, min: 8 },
-      { id: 'MEU-006', name: 'Webcam 4K', cat: 'Eletrônicos', desc: 'Autofoco AI, campo 90°, microfone duplo', supplier: 'TechLine Dist.', price: 349.00, stock: 4, min: 5 },
-    ];
-    let suppliers = [
-      { id: 'SUP-001', name: 'TechLine Dist.', cat: 'Eletrônicos', email: 'compras@techline.com.br', phone: '(11) 4002-8922', cnpj: '12.345.678/0001-90', city: 'São Paulo, SP', status: 'ativo' },
-      { id: 'SUP-002', name: 'Periféricos BR', cat: 'Periféricos', email: 'vendas@perifericosbr.com', phone: '(11) 3333-4444', cnpj: '98.765.432/0001-10', city: 'Campinas, SP', status: 'ativo' },
-      { id: 'SUP-003', name: 'Display Corp.', cat: 'Monitores', email: 'b2b@displaycorp.com', phone: '(21) 2222-3333', cnpj: '55.111.222/0001-33', city: 'Rio de Janeiro, RJ', status: 'ativo' },
-      { id: 'SUP-004', name: 'AudioMax Imp.', cat: 'Áudio', email: 'import@audiomax.com.br', phone: '(19) 9999-8888', cnpj: '33.444.555/0001-77', city: 'Indaiatuba, SP', status: 'ativo' },
-    ];
+    let products = [];
+    let suppliers = [];
     let log = [];
     let entries = [];
     let cart = [];
     let cartBuyer = '';
     let savedOrders = [];
     let pendingPayment = null;
-    let categories = ['Eletrônicos', 'Periféricos', 'Monitores', 'Áudio'];
-    let tags = ['Gamer', 'USB', 'Wireless', '4K'];
+    let categories = [];
+    let tags = [];
     let editId = null;
     const storedPage = localStorage.getItem('meuestoque_page');
     const validPages = ['estoque','saidas','pedidos','entradas','fornecedores','relatorios','configuracoes'];
@@ -3462,13 +4294,11 @@
     let reportStart = '';
     let reportEnd = '';
     let cfgTab = 'perfil';
-    const defaultCfg = { empresa: 'Meu Estoque Ltda.', cnpj: '00.000.000/0001-00', email: 'admin@meuestoque.com.br', address: '', city: '', alertMin: true, alertEmail: false, alertZero: true, defaultMin: 10, currency: 'R$ — Real brasileiro', darkMode: true, senha: 'admin', supabaseUrl: '', supabaseKey: '' };
+    const defaultCfg = { empresa: 'Caixa Bomboniere', cnpj: '', email: '', address: '', city: '', alertMin: true, alertEmail: false, alertZero: true, defaultMin: 5, currency: 'R$ — Real brasileiro', darkMode: true, supabaseUrl: 'https://qbqbcjcnvhvsjwrfodzs.supabase.co', supabaseKey: 'sb_publishable_lj8RUwix0bLES9XbdxaLUg_dJ0Gy6rE' };
     let cfg = { ...defaultCfg };
-    let admins = [
-      { email: 'admin@meuestoque.com.br', role: 'Acesso total' },
-      { email: 'suporte@meuestoque.com.br', role: 'Acesso parcial' }
-    ];
-    let nProd = 7, nSupp = 5;
+    let admins = [];
+    let nProd = 1, nSupp = 1;
+
 
     /* ══ PERSISTENCE ══ */
     let supabaseClient = null;
@@ -3515,7 +4345,7 @@
     async function syncConfigToSupabase() {
       if (!supabaseClient) return;
       try {
-        const { supabaseUrl, supabaseKey, ...rest } = cfg;
+        const { supabaseUrl, supabaseKey, senha, ...rest } = cfg;
         const { error } = await supabaseClient.from('config').upsert({ id: 1, ...rest });
         if (error) throw error;
       } catch (err) {
@@ -3529,6 +4359,7 @@
         const { error } = await supabaseClient.from('products').upsert({
           id: p.id,
           name: p.name,
+          cat: p.cat,
           desc: p.desc,
           supplier: p.supplier,
           price: p.price,
@@ -3541,13 +4372,48 @@
       }
     }
 
+    function trackDeletedProduct(id) {
+      let del = [];
+      try { del = JSON.parse(localStorage.getItem('meuestoque_deleted_products') || '[]'); } catch(e) {}
+      if (!del.includes(id)) {
+        del.push(id);
+        localStorage.setItem('meuestoque_deleted_products', JSON.stringify(del));
+      }
+    }
+
+    function removeDeletedProductTracking(id) {
+      let del = [];
+      try { del = JSON.parse(localStorage.getItem('meuestoque_deleted_products') || '[]'); } catch(e) {}
+      del = del.filter(x => x !== id);
+      localStorage.setItem('meuestoque_deleted_products', JSON.stringify(del));
+    }
+
+    function trackDeletedSupplier(id) {
+      let del = [];
+      try { del = JSON.parse(localStorage.getItem('meuestoque_deleted_suppliers') || '[]'); } catch(e) {}
+      if (!del.includes(id)) {
+        del.push(id);
+        localStorage.setItem('meuestoque_deleted_suppliers', JSON.stringify(del));
+      }
+    }
+
+    function removeDeletedSupplierTracking(id) {
+      let del = [];
+      try { del = JSON.parse(localStorage.getItem('meuestoque_deleted_suppliers') || '[]'); } catch(e) {}
+      del = del.filter(x => x !== id);
+      localStorage.setItem('meuestoque_deleted_suppliers', JSON.stringify(del));
+    }
+
     async function deleteProductFromSupabase(id) {
-      if (!supabaseClient) return;
+      if (!supabaseClient) return true;
       try {
         const { error } = await supabaseClient.from('products').delete().eq('id', id);
         if (error) throw error;
+        removeDeletedProductTracking(id);
+        return true;
       } catch (err) {
         console.error("Erro ao deletar produto no Supabase:", err);
+        return false;
       }
     }
 
@@ -3562,12 +4428,15 @@
     }
 
     async function deleteSupplierFromSupabase(id) {
-      if (!supabaseClient) return;
+      if (!supabaseClient) return true;
       try {
         const { error } = await supabaseClient.from('suppliers').delete().eq('id', id);
         if (error) throw error;
+        removeDeletedSupplierTracking(id);
+        return true;
       } catch (err) {
         console.error("Erro ao deletar fornecedor no Supabase:", err);
+        return false;
       }
     }
 
@@ -3592,7 +4461,7 @@
     async function clearLogFromSupabase() {
       if (!supabaseClient) return;
       try {
-        await supabaseClient.from('log').delete().neq('id', '00000000-0000-0000-0000-000000000000');
+        await supabaseClient.from('log').delete().gt('id', 0);
       } catch (err) {
         console.error("Erro ao limpar logs no Supabase:", err);
       }
@@ -3637,13 +4506,14 @@
       if (o) savedOrders = JSON.parse(o);
       if (cats) categories = JSON.parse(cats);
       if (tgs) tags = JSON.parse(tgs);
-      const a = localStorage.getItem('meuestoque_admins');
-      if (a) admins = JSON.parse(a);
+      // admins são carregados do Supabase, não do localStorage
       if (c) {
         const loadedCfg = JSON.parse(c);
         if (typeof loadedCfg.email === 'string') loadedCfg.email = loadedCfg.email.trim();
         if (typeof loadedCfg.senha === 'string') loadedCfg.senha = loadedCfg.senha.trim();
         cfg = { ...defaultCfg, ...cfg, ...loadedCfg };
+        if (!cfg.supabaseUrl && defaultCfg.supabaseUrl) cfg.supabaseUrl = defaultCfg.supabaseUrl;
+        if (!cfg.supabaseKey && defaultCfg.supabaseKey) cfg.supabaseKey = defaultCfg.supabaseKey;
       }
 
       updateCounters();
@@ -3651,62 +4521,115 @@
 
       if (supabaseClient) {
         try {
-          const { data: dbCfg, error: cfgErr } = await supabaseClient.from('config').select('*').single();
-          if (!cfgErr && dbCfg) {
-            const { id, created_at, ...rest } = dbCfg;
-            cfg = { ...cfg, ...rest };
-          }
+          const { data: { session } } = await supabaseClient.auth.getSession();
+          if (session) {
+            authenticated = true;
+            sessionStorage.setItem('meuestoque_logged', 'true');
+            sessionStorage.setItem('meuestoque_user_role', session.user?.user_metadata?.role || 'admin');
 
-          const { data: dbProducts, error: prodErr } = await supabaseClient.from('products').select('*').order('created_at', { ascending: true });
-          if (!prodErr && dbProducts) {
-            products = dbProducts.map(x => ({
-              id: x.id,
-              name: x.name,
-              desc: x.desc,
-              supplier: x.supplier,
-              price: parseFloat(x.price),
-              stock: parseInt(x.stock),
-              min: parseInt(x.min)
-            }));
-          }
+            // Process pending deletions first
+            let delProds = [];
+            try { delProds = JSON.parse(localStorage.getItem('meuestoque_deleted_products') || '[]'); } catch(e) {}
+            for (const id of delProds) {
+              await deleteProductFromSupabase(id);
+            }
 
-          const { data: dbSuppliers, error: suppErr } = await supabaseClient.from('suppliers').select('*').order('created_at', { ascending: true });
-          if (!suppErr && dbSuppliers) {
-            suppliers = dbSuppliers;
-          }
+            let delSupps = [];
+            try { delSupps = JSON.parse(localStorage.getItem('meuestoque_deleted_suppliers') || '[]'); } catch(e) {}
+            for (const id of delSupps) {
+              await deleteSupplierFromSupabase(id);
+            }
 
-          const { data: dbLog, error: logErr } = await supabaseClient.from('log').select('*').order('created_at', { ascending: true });
-          if (!logErr && dbLog) {
-            log = dbLog.map(x => ({
-              id: x.product_id,
-              name: x.name,
-              supplier: x.supplier,
-              qty: parseInt(x.qty),
-              unit: parseFloat(x.unit),
-              total: parseFloat(x.total),
-              time: x.time,
-              date: x.date
-            }));
-          }
+            const { data: dbCfg, error: cfgErr } = await supabaseClient.from('config').select('*').single();
+            if (!cfgErr && dbCfg) {
+              const { id, created_at, senha, ...rest } = dbCfg;
+              cfg = { ...cfg, ...rest };
+            }
 
-          updateCounters();
-          saveDBLocalOnly();
+            const { data: dbProducts, error: prodErr } = await supabaseClient.from('products').select('*').order('created_at', { ascending: true });
+            if (!prodErr && dbProducts && dbProducts.length > 0) {
+              let activeDelProds = [];
+              try { activeDelProds = JSON.parse(localStorage.getItem('meuestoque_deleted_products') || '[]'); } catch(e) {}
+              products = dbProducts
+                .filter(x => !activeDelProds.includes(x.id))
+                .map(x => ({
+                  id: x.id,
+                  name: x.name,
+                  cat: x.cat,
+                  desc: x.desc,
+                  supplier: x.supplier,
+                  price: parseFloat(x.price),
+                  stock: parseInt(x.stock),
+                  min: parseInt(x.min)
+                }));
+            } else if (!prodErr && dbProducts && dbProducts.length === 0 && products.length > 0) {
+              // Supabase vazio, mas temos dados locais — sincronizar para a nuvem
+              for (const p of products) await syncProductToSupabase(p);
+            }
 
-          if (authenticated) {
-            render();
+            const { data: dbSuppliers, error: suppErr } = await supabaseClient.from('suppliers').select('*').order('created_at', { ascending: true });
+            if (!suppErr && dbSuppliers && dbSuppliers.length > 0) {
+              let activeDelSupps = [];
+              try { activeDelSupps = JSON.parse(localStorage.getItem('meuestoque_deleted_suppliers') || '[]'); } catch(e) {}
+              suppliers = dbSuppliers.filter(x => !activeDelSupps.includes(x.id));
+            } else if (!suppErr && dbSuppliers && dbSuppliers.length === 0 && suppliers.length > 0) {
+              for (const s of suppliers) await syncSupplierToSupabase(s);
+            }
+
+            const { data: dbLog, error: logErr } = await supabaseClient.from('log').select('*').order('created_at', { ascending: true });
+            if (!logErr && dbLog && dbLog.length > 0) {
+              log = dbLog.map(x => ({
+                id: x.product_id,
+                name: x.name,
+                supplier: x.supplier,
+                qty: parseInt(x.qty),
+                unit: parseFloat(x.unit),
+                total: parseFloat(x.total),
+                time: x.time,
+                date: x.date
+              }));
+            } else if (!logErr && dbLog && dbLog.length === 0 && log.length > 0) {
+              for (const entry of log) await insertLogToSupabase(entry);
+            }
+
+            updateCounters();
+            saveDBLocalOnly();
+            checkAuth();
+          } else {
+            authenticated = false;
+            sessionStorage.removeItem('meuestoque_logged');
+            sessionStorage.removeItem('aurum_logged');
+            sessionStorage.removeItem('meuestoque_user_role');
+            checkAuth();
           }
         } catch (err) {
           console.error("Erro ao sincronizar com Supabase:", err);
         }
       }
       updateLoginStatusBadge();
+      window.dbLoaded = true;
+      if (typeof window.checkAndHidePreloader === 'function') {
+        window.checkAndHidePreloader();
+      }
     }
+
+    /* ══ AUTHENTICATION ══ */
+    let authenticated = false;
 
     // Load database immediately
     loadDB();
 
-    /* ══ AUTHENTICATION ══ */
-    let authenticated = (sessionStorage.getItem('meuestoque_logged') || sessionStorage.getItem('aurum_logged')) === 'true';
+    function applySidebarLogo() {
+      const sbLogo = document.getElementById('sb-company-logo');
+      if (sbLogo) {
+        const storedLogo = localStorage.getItem('aurum_company_logo');
+        if (storedLogo) {
+          sbLogo.innerHTML = `<img src="${storedLogo}" style="width:100%;height:100%;object-fit:cover;">`;
+        } else {
+          sbLogo.innerHTML = '✝';
+        }
+      }
+    }
 
     function checkAuth() {
       const wrapper = document.getElementById('login-wrapper');
@@ -3723,6 +4646,11 @@
         // Initialize company name in sidebar
         const compEl = document.getElementById('sb-company');
         if (compEl) compEl.textContent = cfg.empresa;
+        const brandNameEl = document.getElementById('sb-brand-name');
+        if (brandNameEl) brandNameEl.textContent = cfg.empresa.replace(/\s+(ltda\.?|ltd\.?)$/i, '');
+
+        // Apply logo in sidebar
+        applySidebarLogo();
 
         // Refresh date in sidebar
         const dateEl = document.getElementById('sb-date');
@@ -3861,85 +4789,164 @@
       if (w && !window.__originalLoginHtml) window.__originalLoginHtml = w.innerHTML;
     });
 
-    function handleLoginSubmit(event) {
+    async function handleLoginSubmit(event) {
       event.preventDefault();
-      const emailInput = document.getElementById('login-email').value.trim();
-      const passInput = document.getElementById('login-pass').value.trim();
-      const errorEl = document.getElementById('login-error');
-      const debugEl = document.getElementById('login-debug');
+      const emailInput = document.getElementById('login-email').value.trim().toLowerCase();
+      const passInput  = document.getElementById('login-pass').value;
+      const errorEl    = document.getElementById('login-error');
+      const btn        = event.target.querySelector('[type="submit"]');
 
-      const expectedEmail = ((cfg.email || defaultCfg.email) + '').trim().toLowerCase();
-      const expectedPass = ((cfg.senha || defaultCfg.senha) + '').trim();
-      const expectedEmailLocal = expectedEmail.split('@')[0] || expectedEmail;
+      errorEl.style.display = 'none';
 
-      // Also accept defaultCfg credentials as fallback for admin testing
-      const defaultEmail = (defaultCfg.email + '').trim().toLowerCase();
-      const defaultEmailLocal = defaultEmail.split('@')[0] || defaultEmail;
-      const defaultPass = (defaultCfg.senha + '').trim();
-
-      // Accept either full e-mail or local part (username) for convenience
-      const emailOkStored = emailInput.toLowerCase() === expectedEmail || emailInput.toLowerCase() === expectedEmailLocal;
-      const emailOkDefault = emailInput.toLowerCase() === defaultEmail || emailInput.toLowerCase() === defaultEmailLocal;
-      const emailOk = emailOkStored || emailOkDefault;
-
-      const passOkStored = passInput === expectedPass;
-      const passOkDefault = passInput === defaultPass;
-      const passOk = passOkStored || passOkDefault;
-
-      if (emailOk && passOk) {
-        cfg.email = expectedEmail;
-        // if using default credentials, ensure cfg is updated to defaults for consistency
-        cfg.senha = passOkStored ? expectedPass : defaultPass;
-        if (emailOkDefault) cfg.email = defaultEmail;
-        sessionStorage.setItem('meuestoque_logged', 'true');
-        authenticated = true;
-        errorEl.style.display = 'none';
-        if (debugEl) { debugEl.style.display = 'none'; }
-
-        // Smooth transition
-        const card = document.querySelector('.login-card');
-        if (card) {
-          card.style.transform = 'scale(0.96) translateY(-10px)';
-          card.style.opacity = '0';
-          card.style.transition = 'all 0.3s ease';
-        }
-
-        setTimeout(() => {
-          checkAuth();
-          notify('Acesso autorizado. Bem-vindo!', 'ok');
-        }, 300);
-      } else {
-        // Provide specific feedback for debugging
-        let msg = '';
-        if (!emailOk) {
-          msg = `Usuário inválido. Esperado: ${expectedEmail} (ou ${expectedEmailLocal})`;
-        } else if (passInput !== expectedPass) {
-          msg = 'Senha incorreta.';
-        } else {
-          msg = 'E-mail ou senha incorretos.';
-        }
-
-        errorEl.textContent = msg;
+      if (!supabaseClient) {
+        errorEl.textContent = 'Sistema offline. Verifique a conexão com o banco de dados.';
         errorEl.style.display = 'flex';
-        if (debugEl) {
-          debugEl.style.display = 'block';
-          debugEl.textContent = `providedEmail: ${emailInput}\nprovidedPass: ${passInput ? '***' : '(empty)'}\nexpectedEmail: ${expectedEmail}\nexpectedEmailLocal: ${expectedEmailLocal}\nexpectedPassExists: ${expectedPass ? 'yes' : 'no'}\nauthenticated: ${authenticated}`;
-        }
-        console.warn('Login falhou:', { providedEmail: emailInput, providedPass: passInput ? '***' : '' , expectedEmail, expectedEmailLocal });
+        return;
+      }
 
-        // Shake animation
-        const card = document.querySelector('.login-card');
-        if (card) {
-          card.classList.add('shake');
-          setTimeout(() => card.classList.remove('shake'), 500);
+      if (btn) { btn.disabled = true; btn.textContent = 'Verificando…'; }
+
+      try {
+        // Autenticação nativa via Supabase Auth
+        let { data: authData, error: authError } = await supabaseClient.auth.signInWithPassword({
+          email: emailInput,
+          password: passInput
+        });
+
+        // Se ainda for conta legada da tabela public.users, migra automaticamente na primeira entrada
+        if (authError) {
+          try {
+            const { data: migData } = await supabaseClient.functions.invoke('auth-migrate', {
+              body: { email: emailInput, password: passInput }
+            });
+            if (migData && migData.migrated) {
+              const retry = await supabaseClient.auth.signInWithPassword({
+                email: emailInput,
+                password: passInput
+              });
+              authData = retry.data;
+              authError = retry.error;
+            }
+          } catch (migErr) {
+            console.warn('Migração legada não aplicada:', migErr);
+          }
         }
+
+        if (authData && authData.session && !authError) {
+          sessionStorage.setItem('meuestoque_logged', 'true');
+          sessionStorage.setItem('meuestoque_user_role', authData.user?.user_metadata?.role || 'admin');
+          authenticated = true;
+          errorEl.style.display = 'none';
+
+          await loadDB();
+
+          const card = document.querySelector('.login-card');
+          if (card) {
+            card.style.transform = 'scale(0.96) translateY(-10px)';
+            card.style.opacity = '0';
+            card.style.transition = 'all 0.3s ease';
+          }
+
+          setTimeout(() => {
+            checkAuth();
+            notify('Acesso autorizado. Bem-vindo!', 'ok');
+          }, 300);
+        } else {
+          errorEl.textContent = 'E-mail ou senha incorretos.';
+          errorEl.style.display = 'flex';
+          const card = document.querySelector('.login-card');
+          if (card) {
+            card.classList.add('shake');
+            setTimeout(() => card.classList.remove('shake'), 500);
+          }
+        }
+      } catch (err) {
+        console.error('Erro no login:', err);
+        errorEl.textContent = 'Erro ao verificar credenciais. Tente novamente.';
+        errorEl.style.display = 'flex';
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = 'Entrar'; }
       }
     }
 
+    function handleLogoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      if (file.size > 15 * 1024 * 1024) {
+        notify('Imagem muito grande. Use um arquivo menor que 15MB.', 'err');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onerror = function() {
+          notify('Falha ao processar o formato da imagem.', 'err');
+        };
+        img.onload = function() {
+          try {
+            const canvas = document.createElement('canvas');
+            const max_size = 200; // Resolução ideal compacta para avatares/logotipos
+            let width = img.width;
+            let height = img.height;
+            
+            if (width > height) {
+              if (width > max_size) {
+                height *= max_size / width;
+                width = max_size;
+              }
+            } else {
+              if (height > max_size) {
+                width *= max_size / height;
+                height = max_size;
+              }
+            }
+            
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            
+            // Converte para JPEG com boa qualidade para manter o arquivo extremamente leve (~10-20KB)
+            const compressedBase64 = canvas.toDataURL('image/jpeg', 0.85);
+            localStorage.setItem('aurum_company_logo', compressedBase64);
+            
+            const preview = document.getElementById('company-logo-preview');
+            if (preview) {
+              preview.innerHTML = `<img src="${compressedBase64}" style="width:100%;height:100%;object-fit:cover;">`;
+            }
+            applySidebarLogo();
+            notify('Logo atualizado com sucesso!', 'ok');
+          } catch (err) {
+            console.error('Erro ao salvar logo:', err);
+            notify('Erro ao salvar imagem no armazenamento.', 'err');
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+      // Reset input para permitir re-seleção
+      event.target.value = '';
+    }
+
+    function handleLogoRemove() {
+      localStorage.removeItem('aurum_company_logo');
+      const preview = document.getElementById('company-logo-preview');
+      if (preview) {
+        preview.innerHTML = (cfg.empresa || 'ME').slice(0, 2).toUpperCase();
+      }
+      applySidebarLogo();
+      notify('Logo removido.', 'info');
+    }
+
     function handleLogout() {
+
       console.log('[debug] handleLogout() iniciado');
+      if (supabaseClient) {
+        supabaseClient.auth.signOut().catch(e => console.warn('signOut falhou', e));
+      }
       sessionStorage.removeItem('meuestoque_logged');
       sessionStorage.removeItem('aurum_logged');
+      sessionStorage.removeItem('meuestoque_user_role');
       authenticated = false;
 
       // Clear inputs
@@ -3955,6 +4962,12 @@
         document.querySelectorAll('.ni').forEach(n => n.classList.remove('active'));
         firstNi.classList.add('active');
       }
+
+      // Close sidebar drawer if open on mobile
+      const sb = document.querySelector('.sidebar');
+      const bd = document.getElementById('sidebar-backdrop');
+      if (sb) sb.classList.remove('open');
+      if (bd) bd.classList.remove('show');
 
       // Garantir que qualquer overlay/modal/erro seja limpo e a tela de login restaurada
       try { restoreLoginView(); } catch (e) { console.warn('restoreLoginView falhou', e); }
@@ -4006,7 +5019,7 @@
       }
 
       try {
-        const { data, error } = await supabaseClient.from('config').select('id').limit(1);
+        const { data, error } = await supabaseClient.rpc('health_check');
         if (error) throw error;
         badge.className = 'login-status-badge';
         badge.innerHTML = '<span class="badge-dot"></span>Sistema Online';
@@ -4037,7 +5050,7 @@
       }
 
       try {
-        const { data, error } = await supabaseClient.from('config').select('id').limit(1);
+        const { data, error } = await supabaseClient.rpc('health_check');
         if (error) throw error;
         badge.textContent = 'Online';
         desc.textContent = 'Conexão estabelecida com sucesso.';
@@ -4141,7 +5154,7 @@
       notify('Testando conexão...', 'info');
       try {
         const tempClient = supabase.createClient(url, key);
-        const { data, error } = await tempClient.from('config').select('id').limit(1);
+        const { data, error } = await tempClient.rpc('health_check');
         if (error) throw error;
         notify('Conexão estabelecida com sucesso!', 'ok');
       } catch (e) {
@@ -4158,7 +5171,7 @@
     /* ══ HELPERS ══ */
     const genId = (p, n) => p + '-' + String(n).padStart(3, '0');
     const stOf = s => s === 0 ? { c: 'b-err', l: 'Sem estoque', k: 'out' } : s <= 10 ? { c: 'b-warn', l: 'Baixo', k: 'low' } : { c: 'b-ok', l: 'Em estoque', k: 'ok' };
-    const fmt = v => 'R$ ' + v.toFixed(2).replace('.', ',');
+    const fmt = v => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const nowT = () => new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
     const todayD = () => new Date().toLocaleDateString('pt-BR');
     const todayFull = () => new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
@@ -4252,15 +5265,59 @@
       setTimeout(() => printWindow.print(), 300);
     }
 
+    /* ══ CUSTOM CONFIRM ══ */
+    function customConfirm(title, message, okText = 'Confirmar', okClass = 'btn-gold') {
+      return new Promise((resolve) => {
+        const overlay = document.getElementById('confirm-overlay');
+        const titleEl = document.getElementById('confirm-title');
+        const msgEl = document.getElementById('confirm-message');
+        const btnCancel = document.getElementById('confirm-btn-cancel');
+        const btnOk = document.getElementById('confirm-btn-ok');
+
+        titleEl.textContent = title;
+        msgEl.textContent = message;
+        btnOk.textContent = okText;
+        
+        btnOk.className = 'btn btn-sm ' + okClass;
+        overlay.style.display = 'flex';
+
+        function cleanup(result) {
+          overlay.style.display = 'none';
+          btnCancel.onclick = null;
+          btnOk.onclick = null;
+          resolve(result);
+        }
+
+        btnCancel.onclick = () => cleanup(false);
+        btnOk.onclick = () => cleanup(true);
+        overlay.onclick = (e) => {
+          if (e.target === overlay) cleanup(false);
+        };
+      });
+    }
+
     /* ══ NOTIFY ══ */
     function notify(msg, type = 'info') {
       const d = document.createElement('div');
       d.className = `n n-${type}`;
-      const icons = { ok: '✓', err: '✕', info: 'ℹ' };
+      
+      const icons = {
+        ok: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`,
+        err: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`,
+        info: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`
+      };
+      
       const titles = { ok: 'Sucesso', err: 'Erro', info: 'Aviso' };
-      d.innerHTML = `<span class="n-i">${icons[type] || 'ℹ'}</span><div class="n-body"><strong>${titles[type] || 'Info'}</strong><span>${msg}</span></div>`;
-      document.getElementById('ntf').appendChild(d);
-      setTimeout(() => d.remove(), 3200);
+      d.innerHTML = `<span class="n-i">${icons[type] || icons.info}</span><div class="n-body"><strong>${titles[type] || 'Info'}</strong><span>${msg}</span></div>`;
+      
+      const ntfContainer = document.getElementById('ntf');
+      if (ntfContainer) {
+        ntfContainer.appendChild(d);
+        setTimeout(() => {
+          d.classList.add('closing');
+          setTimeout(() => d.remove(), 250);
+        }, 3200);
+      }
     }
 
     function updateSupplierFilterOptions() {
@@ -4306,7 +5363,36 @@
       page = p;
       localStorage.setItem('meuestoque_page', page);
       document.querySelectorAll('.ni').forEach(n => n.classList.remove('active'));
-      if (el) el.classList.add('active');
+      
+      const submenu = document.getElementById('configuracoes-submenu');
+      const chevron = document.getElementById('config-chevron');
+      if (submenu) {
+        if (p === 'configuracoes') {
+          const isClickingMain = el && el.id === 'ni-configuracoes';
+          const isAlreadyVisible = submenu.style.display === 'flex' || getComputedStyle(submenu).display === 'flex';
+          
+          if (isClickingMain && isAlreadyVisible) {
+            submenu.style.display = 'none';
+            if (chevron) chevron.style.transform = 'rotate(0deg)';
+            // Limpa as classes ativas dos subitens ao fechar
+            document.querySelectorAll('.sub-item').forEach(n => n.classList.remove('active'));
+          } else {
+            submenu.style.display = 'flex';
+            if (chevron) chevron.style.transform = 'rotate(180deg)';
+            const subItemBtn = document.getElementById(`sub-${cfgTab}`);
+            if (subItemBtn) subItemBtn.classList.add('active');
+            const mainConfigBtn = document.getElementById('ni-configuracoes');
+            if (mainConfigBtn) mainConfigBtn.classList.add('active');
+          }
+        } else {
+          submenu.style.display = 'none';
+          if (chevron) chevron.style.transform = 'rotate(0deg)';
+          if (el) el.classList.add('active');
+        }
+      } else {
+        if (el) el.classList.add('active');
+      }
+
       sv('pg-ttl') && (document.getElementById('pg-ttl').textContent = { estoque: 'Estoque', saidas: 'Saídas', pedidos: 'Pedidos salvos', entradas: 'Entradas', fornecedores: 'Fornecedores', relatorios: 'Relatórios', configuracoes: 'Configurações' }[p]);
       const sw = document.getElementById('sw'), fs = document.getElementById('fs');
       const toolbarFilters = document.getElementById('toolbar-filters');
@@ -4317,14 +5403,26 @@
       if (!tba) return;
       if (p === 'estoque') {
         currentPage = 1;
-        tba.innerHTML = `<button class="btn btn-gold" onclick="openAddProd()"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>Novo produto</button>`;
+        tba.innerHTML = `<button class="btn btn-ghost btn-sm" onclick="triggerCSVImport()"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M12 11v6"/><path d="M9 14l3-3 3 3"/></svg>Importar CSV</button><button class="btn btn-gold btn-sm" onclick="openAddProd()"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>Novo produto</button>`;
       } else if (p === 'pedidos') {
         tba.innerHTML = '';
       } else if (p === 'fornecedores') tba.innerHTML = `<button class="btn btn-gold" onclick="openAddSupp()"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>Novo fornecedor</button>`;
       else if (p === 'saidas') tba.innerHTML = `${log.length ? `<button class="btn btn-ghost btn-sm" onclick="clearLog()">Limpar histórico</button>` : ''}`;
       else if (p === 'entradas') tba.innerHTML = `<button class="btn btn-gold" onclick="openAddEntry()"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>Registrar entrada</button>${entries.length ? `<button class="btn btn-ghost btn-sm" onclick="clearEntries()">Limpar registro</button>` : ''}`;
       else tba.innerHTML = '';
+
+      // Close sidebar drawer if open on mobile
+      const sb = document.querySelector('.sidebar');
+      const bd = document.getElementById('sidebar-backdrop');
+      if (sb) sb.classList.remove('open');
+      if (bd) bd.classList.remove('show');
+
       render();
+    }
+
+    function goConfigTab(tabKey) {
+      cfgTab = tabKey;
+      goPage('configuracoes', document.getElementById('ni-configuracoes'));
     }
 
     /* ══ RENDER ══ */
@@ -4344,7 +5442,7 @@
 
     function getCartItems() {
       return cart.map(item => {
-        const p = products.find(x => x.id === item.id);
+        const p = products.find(x => String(x.id) === String(item.id));
         return p ? { ...item, product: p, total: item.qty * p.price } : null;
       }).filter(Boolean);
     }
@@ -4363,7 +5461,7 @@
       const total = items.reduce((a, item) => a + item.total, 0);
       panel.innerHTML = `
         <div class="cart-head">
-          <div><h3>Carrinho</h3><small>${itemCount} item${itemCount !== 1 ? 's' : ''}</small></div>
+          <div><h3>Carrinho</h3><small>${itemCount} ${itemCount === 1 ? 'item' : 'itens'}</small></div>
           <button type="button" class="btn btn-gold btn-sm" onclick="saveOrder()" ${items.length ? '' : 'disabled'}>Salvar pedido</button>
         </div>
         <div class="cart-summary">
@@ -4431,17 +5529,17 @@
       if (sortBy !== 'name' || sortDir !== 'asc') activeFilters.push(`Ordenar por: ${sortBy === 'status' ? 'Status' : sortBy === 'stock' ? 'Estoque' : sortBy === 'price' ? 'Preço' : sortBy === 'min' ? 'Alerta mínimo' : 'Nome'} ${sortDir === 'asc' ? '↑' : '↓'}`);
       const filterBanner = activeFilters.length ? `<div class="filter-banner">${activeFilters.map(label => `<span class="chip">${label}</span>`).join('')}<button class="btn btn-ghost btn-sm" onclick="resetInventoryFilters()">Limpar filtros</button></div>` : '';
       const cartItems = cart.map(item => {
-        const p = products.find(x => x.id === item.id);
+        const p = products.find(x => String(x.id) === String(item.id));
         return p ? { ...item, product: p, total: item.qty * p.price } : null;
       }).filter(Boolean);
       const cartCount = cartItems.reduce((a, item) => a + item.qty, 0);
       const cartValue = cartItems.reduce((a, item) => a + item.total, 0);
       return `
   <div class="sg g4">
-    <div class="sc"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div><div class="sl">Produtos</div><div class="sv">${products.length}</div><div class="ss">${low} abaixo do mínimo</div></div>
-    <div class="sc"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div class="sl">Itens em estoque</div><div class="sv">${its.toLocaleString('pt-BR')}</div><div class="ss">unidades totais</div></div>
-    <div class="sc"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="sl">Valor em estoque</div><div class="sv sm">${fmt(val)}</div><div class="ss">inventário total</div></div>
-    <div class="sc"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><div class="sl">Sem estoque</div><div class="sv" style="${out > 0 ? 'color:var(--err)' : ''}">${out}</div><div class="ss">produto${out !== 1 ? 's' : ''} zerado${out !== 1 ? 's' : ''}</div></div>
+    <div class="sc"><div class="si si-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div><div class="sl">Produtos</div><div class="sv">${products.length}</div><div class="ss ${low > 0 ? 'text-warn' : ''}">${low} abaixo do mínimo</div></div>
+    <div class="sc"><div class="si si-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div class="sl">Itens em estoque</div><div class="sv">${its.toLocaleString('pt-BR')}</div><div class="ss">unidades totais</div></div>
+    <div class="sc"><div class="si si-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="sl">Valor em estoque</div><div class="sv sm">${fmt(val)}</div><div class="ss">inventário total</div></div>
+    <div class="sc"><div class="si ${out > 0 ? 'si-red' : 'si-gold'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div><div class="sl">Sem estoque</div><div class="sv" style="${out > 0 ? 'color:var(--err)' : ''}">${out}</div><div class="ss ${out > 0 ? 'text-err' : ''}">produto${out !== 1 ? 's' : ''} zerado${out !== 1 ? 's' : ''}</div></div>
   </div>
   <div class="sec">
     <div class="sec-hd"><span class="sec-ttl">Inventário de produtos</span><span class="sec-sub">${list.length} produto${list.length !== 1 ? 's' : ''}</span></div>
@@ -4475,9 +5573,9 @@
       const td = log.filter(l => l.date === todayD());
       return `
   <div class="sg g3">
-    <div class="sc"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 14l-4-4 4-4"/><path d="M5 10h11a4 4 0 0 1 0 8h-1"/></svg></div><div class="sl">Total de saídas</div><div class="sv">${log.length}</div><div class="ss">movimentações</div></div>
-    <div class="sc"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div class="sl">Itens retirados</div><div class="sv">${ti}</div><div class="ss">${td.length} saída${td.length !== 1 ? 's' : ''} hoje</div></div>
-    <div class="sc"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="sl">Valor total saído</div><div class="sv sm">${fmt(ts)}</div><div class="ss">custo das saídas</div></div>
+    <div class="sc"><div class="si si-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 14l-4-4 4-4"/><path d="M5 10h11a4 4 0 0 1 0 8h-1"/></svg></div><div class="sl">Total de saídas</div><div class="sv">${log.length}</div><div class="ss">movimentações</div></div>
+    <div class="sc"><div class="si si-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div class="sl">Itens retirados</div><div class="sv">${ti}</div><div class="ss">${td.length} saída${td.length !== 1 ? 's' : ''} hoje</div></div>
+    <div class="sc"><div class="si si-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="sl">Valor total saído</div><div class="sv sm">${fmt(ts)}</div><div class="ss">custo das saídas</div></div>
   </div>
   <div class="sec">
     <div class="sec-hd"><span class="sec-ttl">Histórico de saídas</span><span class="sec-sub">${log.length} registro${log.length !== 1 ? 's' : ''}</span></div>
@@ -4511,15 +5609,25 @@
       </tr>`).join('');
       return `
   <div class="sg g3">
-    <div class="sc"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 5H3a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Z"/><path d="M8 11h8"/><path d="M8 15h5"/></svg></div><div class="sl">Pedidos salvos</div><div class="sv">${count}</div><div class="ss">pedidos aguardando resgate</div></div>
-    <div class="sc"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg></div><div class="sl">Valor total aguardando</div><div class="sv sm">${fmt(totalSaved)}</div><div class="ss">valor dos pedidos salvos</div></div>
+    <div class="sc"><div class="si si-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 5H3a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h18a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Z"/><path d="M8 11h8"/><path d="M8 15h5"/></svg></div><div class="sl">Pedidos salvos</div><div class="sv">${count}</div><div class="ss">pedidos aguardando resgate</div></div>
+    <div class="sc"><div class="si si-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg></div><div class="sl">Valor total aguardando</div><div class="sv sm">${fmt(totalSaved)}</div><div class="ss">valor dos pedidos salvos</div></div>
   </div>
   <div class="sec">
     <div class="sec-hd"><span class="sec-ttl">Lista de pedidos salvos</span><span class="sec-sub">${count} pedido${count !== 1 ? 's' : ''}</span></div>
     ${count ? `<div class="tw"><table><thead><tr><th>Código</th><th>Salvo em</th><th>Cliente</th><th>Itens</th><th>Total</th><th>Ações</th></tr></thead><tbody>${rows}</tbody></table></div>` : `<div class="empty"><div class="empty-i">◇</div><div class="empty-t">Nenhum pedido salvo disponível</div></div>`}
   </div>`;
     }
-    function clearLog() { if (!log.length) return; if (!confirm('Limpar todo o histórico de saídas?')) return; log = []; saveDB(); if (supabaseClient) clearLogFromSupabase(); notify('Histórico de saídas limpo', 'ok'); render(); document.getElementById('tba').innerHTML = '' }
+    async function clearLog() {
+      if (!log.length) return;
+      const ok = await customConfirm('Limpar Histórico', 'Deseja realmente limpar todo o histórico de saídas do sistema?', 'Limpar', 'btn-red');
+      if (!ok) return;
+      log = [];
+      saveDB();
+      if (supabaseClient) clearLogFromSupabase();
+      notify('Histórico de saídas limpo', 'ok');
+      render();
+      document.getElementById('tba').innerHTML = '';
+    }
 
     function renderEntradas() {
       const totalEntries = entries.reduce((a, e) => a + e.qty, 0);
@@ -4527,9 +5635,9 @@
       const recent = entries.slice(-5).reverse();
       return `
   <div class="sg g3">
-    <div class="sc"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 14l-4-4 4-4"/><path d="M6 10h11a4 4 0 0 1 0 8h-1"/></svg></div><div class="sl">Registros de entrada</div><div class="sv">${entries.length}</div><div class="ss">eventos de compra</div></div>
-    <div class="sc"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div class="sl">Unidades recebidas</div><div class="sv">${totalEntries}</div><div class="ss">estoque adicionado</div></div>
-    <div class="sc"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="sl">Valor recebido</div><div class="sv sm">${fmt(totalValue)}</div><div class="ss">investimento em estoque</div></div>
+    <div class="sc"><div class="si si-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 14l-4-4 4-4"/><path d="M6 10h11a4 4 0 0 1 0 8h-1"/></svg></div><div class="sl">Registros de entrada</div><div class="sv">${entries.length}</div><div class="ss">eventos de compra</div></div>
+    <div class="sc"><div class="si si-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div><div class="sl">Unidades recebidas</div><div class="sv">${totalEntries}</div><div class="ss">estoque adicionado</div></div>
+    <div class="sc"><div class="si si-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div class="sl">Valor recebido</div><div class="sv sm">${fmt(totalValue)}</div><div class="ss">investimento em estoque</div></div>
   </div>
   <div class="sec">
     <div class="sec-hd"><span class="sec-ttl">Últimas entradas</span><span class="sec-sub">${recent.length} recente${recent.length !== 1 ? 's' : ''}</span></div>
@@ -4586,7 +5694,73 @@
       render();
     }
 
-    function clearEntries() { if (!entries.length) return; if (!confirm('Limpar todo o histórico de entradas?')) return; entries = []; saveDB(); notify('Histórico de entradas limpo', 'ok'); render(); }
+    async function clearEntries() {
+      if (!entries.length) return;
+      const ok = await customConfirm('Limpar Histórico', 'Deseja realmente limpar todo o histórico de entradas?', 'Limpar', 'btn-red');
+      if (!ok) return;
+      entries = [];
+      saveDB();
+      notify('Histórico de entradas limpo', 'ok');
+      render();
+    }
+
+    async function clearAllSystemData() {
+      const ok1 = await customConfirm('Resetar Sistema', 'ATENÇÃO: Isso irá excluir permanentemente TODOS os dados do sistema (produtos, fornecedores, entradas, saídas, categorias, tags, pedidos salvos) de forma irreversível. Deseja continuar?', 'Sim, continuar', 'btn-red');
+      if (!ok1) return;
+      
+      const ok2 = await customConfirm('Tem certeza absoluta?', 'Esta ação apagará permanentemente todos os dados na nuvem (Supabase) e locais. Essa ação não poderá ser desfeita.', 'Sim, deletar tudo', 'btn-red');
+      if (!ok2) return;
+
+      // 1. Limpar localmente
+      products = [];
+      suppliers = [];
+      log = [];
+      entries = [];
+      cart = [];
+      savedOrders = [];
+      categories = [];
+      tags = [];
+
+      localStorage.removeItem('meuestoque_products');
+      localStorage.removeItem('meuestoque_suppliers');
+      localStorage.removeItem('meuestoque_log');
+      localStorage.removeItem('meuestoque_entries');
+      localStorage.removeItem('meuestoque_cart');
+      localStorage.removeItem('meuestoque_cartBuyer');
+      localStorage.removeItem('meuestoque_orders');
+      localStorage.removeItem('meuestoque_categories');
+      localStorage.removeItem('meuestoque_tags');
+      localStorage.removeItem('meuestoque_deleted_products');
+      localStorage.removeItem('meuestoque_deleted_suppliers');
+
+      // 2. Limpar do Supabase se conectado
+      if (supabaseClient) {
+        notify('Limpando dados da nuvem...', 'info');
+        try {
+          // Deleta todos os logs primeiro
+          const { error: lErr } = await supabaseClient.from('log').delete().gt('id', 0);
+          if (lErr) throw lErr;
+
+          // Deleta todos os produtos
+          const { error: pErr } = await supabaseClient.from('products').delete().neq('id', 'non-existent-placeholder-id');
+          if (pErr) throw pErr;
+
+          // Deleta todos os fornecedores
+          const { error: sErr } = await supabaseClient.from('suppliers').delete().neq('id', 'non-existent-placeholder-id');
+          if (sErr) throw sErr;
+
+          notify('Banco de dados da nuvem limpo com sucesso.', 'ok');
+        } catch (err) {
+          console.error('Erro ao limpar nuvem:', err);
+          notify('Falha ao limpar alguns dados da nuvem no Supabase.', 'err');
+        }
+      }
+
+      saveDBLocalOnly();
+      updateCounters();
+      render();
+      notify('Todos os dados locais foram limpos.', 'ok');
+    }
     function addCategory() { const value = document.getElementById('new-category')?.value.trim(); if (!value) { notify('Digite uma categoria', 'info'); return; } if (categories.includes(value)) { notify('Categoria já existe', 'info'); return; } categories.push(value); saveDB(); render(); notify(`Categoria "${value}" adicionada`, 'ok'); }
     function removeCategory(value) { categories = categories.filter(c => c !== value); saveDB(); render(); notify(`Categoria "${value}" removida`, 'info'); }
     function addTag() { const value = document.getElementById('new-tag')?.value.trim(); if (!value) { notify('Digite uma tag', 'info'); return; } if (tags.includes(value)) { notify('Tag já existe', 'info'); return; } tags.push(value); saveDB(); render(); notify(`Tag "${value}" adicionada`, 'ok'); }
@@ -4606,9 +5780,9 @@
       const estados = [...new Set(suppliers.map(s => s.city.split(',')[1]?.trim()).filter(Boolean))].length;
       return `
   <div class="sg g3">
-    <div class="sc"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div class="sl">Fornecedores</div><div class="sv">${suppliers.length}</div><div class="ss">${suppliers.filter(s => s.status === 'ativo').length} ativos</div></div>
-    <div class="sc"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div><div class="sl">Produtos vinculados</div><div class="sv">${products.length}</div><div class="ss">itens no catálogo</div></div>
-    <div class="sc"><div class="si"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div class="sl">Estados cobertos</div><div class="sv">${estados}</div><div class="ss">regiões de entrega</div></div>
+    <div class="sc"><div class="si si-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div><div class="sl">Fornecedores</div><div class="sv">${suppliers.length}</div><div class="ss">${suppliers.filter(s => s.status === 'ativo').length} ativos</div></div>
+    <div class="sc"><div class="si si-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></div><div class="sl">Produtos vinculados</div><div class="sv">${products.length}</div><div class="ss">itens no catálogo</div></div>
+    <div class="sc"><div class="si si-green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div class="sl">Estados cobertos</div><div class="sv">${estados}</div><div class="ss">regiões de entrega</div></div>
   </div>
   <div class="sg2">
     ${suppliers.map(s => {
@@ -4722,68 +5896,92 @@
       const sections = {
         perfil: `
           <div class="config-section config-card">
-            <div class="config-card-title">Dados da empresa</div>
-            <div class="config-grid">
-              <div>
-                <div class="config-row" style="grid-template-columns: 1.5fr 1fr; gap: 1rem;">
-                  <div>
-                    <div class="clbl">Nome da empresa</div>
-                    <div class="csub">Aparece nos relatórios</div>
-                    <input class="cinp" id="c-emp" value="${cfg.empresa}" />
+            <div class="config-card-title" style="margin-bottom: 0;">Dados da empresa</div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; align-items: start; width: 100%;">
+              <!-- Inputs do Perfil -->
+              <div style="display: flex; flex-direction: column; gap: 1rem;">
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                  <div style="flex: 1.6; min-width: 180px;">
+                    <div class="clbl">Nome da empresa / organização</div>
+                    <div class="csub">Aparece nos relatórios e recibos</div>
+                    <input class="cinp" id="c-emp" value="${cfg.empresa}" style="width: 100%;" />
                   </div>
-                  <div>
+                  <div style="flex: 1; min-width: 140px;">
                     <div class="clbl">CNPJ</div>
-                    <input class="cinp" id="c-cnpj" value="${cfg.cnpj}" />
+                    <div class="csub">Cadastro Nacional (opcional)</div>
+                    <input class="cinp" id="c-cnpj" value="${cfg.cnpj}" placeholder="00.000.000/0001-00" style="width: 100%;" />
                   </div>
                 </div>
-                <div class="config-row full" style="margin-top: 1rem;">
-                  <div>
-                    <div class="clbl">E-mail</div>
-                    <input class="cinp" id="c-email" value="${cfg.email}" />
-                  </div>
+                <div>
+                  <div class="clbl">E-mail de contato</div>
+                  <div class="csub">Para envio de relatórios e contatos</div>
+                  <input class="cinp" id="c-email" value="${cfg.email}" placeholder="exemplo@organizacao.com" style="width: 100%;" />
                 </div>
               </div>
-              <div class="company-avatar-panel">
-                <div class="company-avatar-circle">${(cfg.empresa || 'ME').slice(0,2).toUpperCase()}</div>
-                <div class="company-avatar-label">Imagem da empresa</div>
-                <div class="company-avatar-note">Adicione uma logo ou marca para personalizar seus relatórios e painel.</div>
-                <button class="btn btn-ghost btn-sm company-avatar-action" onclick="notify('Funcionalidade de logo ainda não implementada', 'info')">Alterar imagem</button>
+              
+              <!-- Card de Imagem da Empresa -->
+              <div class="company-avatar-panel" style="padding: 1.25rem; height: 100%;">
+                <div id="company-logo-preview" style="width:64px;height:64px;border-radius:12px;background:rgba(200,168,75,0.15);border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:'Cinzel',serif;font-size:1.2rem;color:var(--gold);">
+                  ${(()=>{ const s=localStorage.getItem('aurum_company_logo'); return s ? `<img src="${s}" style="width:100%;height:100%;object-fit:cover;">` : (cfg.empresa||'ME').slice(0,2).toUpperCase(); })()}
+                </div>
+                <div class="company-avatar-label">Logotipo / Brasão</div>
+                <div class="company-avatar-note" style="font-size: 11px;">Imagem personalizada para relatórios e cabeçalhos</div>
+                <input type="file" id="logo-file-input" accept="image/*" style="display:none;" onchange="handleLogoUpload(event)">
+                <div style="display:flex;gap:6px;margin-top:4px;flex-wrap:wrap;">
+                  <button class="btn btn-ghost btn-sm company-avatar-action" style="font-size:11px;padding:6px 12px;min-height:auto;width:auto;" onclick="document.getElementById('logo-file-input').click()">Alterar imagem</button>
+                  <button class="btn btn-ghost btn-sm" style="font-size:11px;padding:6px 12px;min-height:auto;width:auto;color:rgba(255,80,80,0.8);border-color:rgba(255,80,80,0.2);" onclick="handleLogoRemove()">Remover</button>
+                </div>
               </div>
+
             </div>
           </div>
+
           <div class="config-dual-panel">
-            <div class="config-section config-card">
-              <div class="config-card-title">Localização</div>
-              <div class="config-row" style="gap: 1rem; align-items: end;">
-                <div style="flex: 1;">
+            <!-- Localização -->
+            <div class="config-section config-card" style="display: flex; flex-direction: column; gap: 1rem;">
+              <div class="config-card-title" style="margin-bottom: 0;">Localização</div>
+              
+              <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+                <div>
                   <div class="clbl">Endereço</div>
-                  <div class="csub">Rua, número, bairro</div>
-                  <input class="cinp" id="c-address" value="${cfg.address || ''}" placeholder="Rua, número, bairro" />
+                  <div class="csub">Rua, número e bairro</div>
+                  <input class="cinp" id="c-address" value="${cfg.address || ''}" placeholder="Ex: Av. Principal, 123 - Centro" style="width: 100%;" />
                 </div>
-                <div style="flex: 1; min-width: 180px;">
-                  <div class="clbl">Cidade</div>
-                  <input class="cinp" id="c-city" value="${cfg.city || ''}" placeholder="Cidade" />
-                </div>
-                <div style="flex: 1; min-width: 140px;">
-                  <div class="clbl">Estado</div>
-                  <input class="cinp" id="c-state" value="${cfg.state || ''}" placeholder="Estado" />
-                </div>
-                <div style="flex: 1; min-width: 140px;">
-                  <div class="clbl">CEP</div>
-                  <input class="cinp" id="c-zip" value="${cfg.zip || ''}" placeholder="CEP - Mask" />
+                
+                <div style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
+                  <div style="flex: 2; min-width: 150px;">
+                    <div class="clbl">Cidade</div>
+                    <div class="csub">Nome da cidade</div>
+                    <input class="cinp" id="c-city" value="${cfg.city || ''}" placeholder="Ex: Rio de Janeiro" style="width: 100%;" />
+                  </div>
+                  <div style="flex: 0.8; min-width: 80px;">
+                    <div class="clbl">Estado</div>
+                    <div class="csub">Sigla (UF)</div>
+                    <input class="cinp" id="c-state" value="${cfg.state || ''}" placeholder="Ex: RJ" style="width: 100%;" />
+                  </div>
+                  <div style="flex: 1.2; min-width: 110px;">
+                    <div class="clbl">CEP</div>
+                    <div class="csub">Código postal</div>
+                    <input class="cinp" id="c-zip" value="${cfg.zip || ''}" placeholder="Ex: 00000-000" style="width: 100%;" />
+                  </div>
                 </div>
               </div>
             </div>
-            <div class="config-section config-card">
-              <div class="config-card-title">Segurança</div>
-              <div class="config-row" style="grid-template-columns: 1fr 1fr; gap: 1rem;">
+
+            <!-- Segurança -->
+            <div class="config-section config-card" style="display: flex; flex-direction: column; gap: 1rem;">
+              <div class="config-card-title" style="margin-bottom: 0;">Segurança</div>
+              
+              <div style="display: flex; flex-direction: column; gap: 0.8rem; height: 100%; justify-content: space-between;">
                 <div>
                   <div class="clbl">Senha atual</div>
-                  <input class="cinp" type="password" id="c-cur-pass" placeholder="••••••••" />
+                  <div class="csub">Confirme sua senha atual para salvar alterações</div>
+                  <input class="cinp" type="password" id="c-cur-pass" placeholder="••••••••" style="width: 100%;" />
                 </div>
                 <div>
                   <div class="clbl">Nova senha</div>
-                  <input class="cinp" type="password" id="c-new-pass" placeholder="Mínimo 4 caracteres" />
+                  <div class="csub">Insira a nova senha (mínimo 4 caracteres)</div>
+                  <input class="cinp" type="password" id="c-new-pass" placeholder="Deixe em branco para não alterar" style="width: 100%;" />
                 </div>
               </div>
             </div>
@@ -4792,127 +5990,223 @@
         alertas: `
           <div class="config-section">
             <h2>Alertas de estoque</h2>
-            <div class="config-row full">
-              <div class="permission-row">
-                <div>
-                  <div class="clbl">Alerta de estoque mínimo</div>
-                  <div class="csub">Aviso visual quando atingir o mínimo</div>
-                </div>
-                <label class="tgl"><input type="checkbox" id="c-alert-min" ${cfg.alertMin ? 'checked' : ''}><span class="tsl"></span></label>
+            
+            <div class="permission-row" style="padding: 0.6rem 0; border-bottom: 1px solid rgba(255,255,255,0.04);">
+              <div>
+                <div class="clbl">Alerta de estoque mínimo</div>
+                <div class="csub">Aviso visual ao atingir a quantidade mínima configurada</div>
               </div>
-              <div class="permission-row">
-                <div>
-                  <div class="clbl">Notificação por e-mail</div>
-                  <div class="csub">Envia e-mail ao atingir estoque crítico</div>
-                </div>
-                <label class="tgl"><input type="checkbox" id="c-alert-email" ${cfg.alertEmail ? 'checked' : ''}><span class="tsl"></span></label>
+              <label class="tgl"><input type="checkbox" id="c-alert-min" ${cfg.alertMin ? 'checked' : ''}><span class="tsl"></span></label>
+            </div>
+
+            <div class="permission-row" style="padding: 0.6rem 0;">
+              <div>
+                <div class="clbl">Alerta de produto zerado</div>
+                <div class="csub">Exibe destaque vermelho para produtos sem estoque</div>
               </div>
-              <div class="permission-row">
-                <div>
-                  <div class="clbl">Alerta de produto zerado</div>
-                  <div class="csub">Notifica quando estoque chegar a zero</div>
-                </div>
-                <label class="tgl"><input type="checkbox" id="c-alert-zero" ${cfg.alertZero ? 'checked' : ''}><span class="tsl"></span></label>
-              </div>
+              <label class="tgl"><input type="checkbox" id="c-alert-zero" ${cfg.alertZero ? 'checked' : ''}><span class="tsl"></span></label>
             </div>
           </div>
+
           <div class="config-section">
             <h2>Limites globais</h2>
-            <div class="config-row full">
+            
+            <div class="permission-row" style="padding: 0.6rem 0;">
               <div>
-                <div class="clbl">Mínimo padrão (novos produtos)</div>
-                <input class="cinp" type="number" id="c-default-min" value="${cfg.defaultMin}" style="width:120px" />
+                <div class="clbl">Mínimo padrão</div>
+                <div class="csub">Quantidade de estoque mínimo padrão sugerida para novos produtos</div>
               </div>
+              <input class="cinp" type="number" id="c-default-min" value="${cfg.defaultMin}" style="width: 100px; text-align: center;" />
             </div>
           </div>
         `,
         sistema: `
           <div class="config-section">
             <h2>Aparência</h2>
-            <div class="config-row" style="align-items:center;">
+            
+            <div class="permission-row" style="padding: 0.6rem 0; border-bottom: 1px solid rgba(255,255,255,0.04);">
               <div>
                 <div class="clbl">Tema escuro</div>
-                <div class="csub">Mudar entre claro e escuro</div>
+                <div class="csub">Alternar entre visual claro e escuro do painel</div>
               </div>
-              <label class="tgl"><input type="checkbox" id="c-dark" ${cfg.darkMode ? 'checked' : ''} onchange="toggleTheme()"><span class="tsl"></span></label>
+              <label class="tgl"><input type="checkbox" id="c-dark" ${cfg.darkMode ? 'checked' : ''} onchange="toggleTheme(event)"><span class="tsl"></span></label>
             </div>
-            <div class="config-row full">
+
+            <div class="permission-row" style="padding: 0.6rem 0;">
               <div>
-                <div class="clbl">Moeda</div>
-                <select class="cinp" id="c-currency" style="width:100%;">
-                  <option value="R$ — Real brasileiro" ${cfg.currency === 'R$ — Real brasileiro' ? 'selected' : ''}>R$ — Real brasileiro</option>
-                  <option value="$ — Dólar" ${cfg.currency === '$ — Dólar' ? 'selected' : ''}>$ — Dólar</option>
-                  <option value="€ — Euro" ${cfg.currency === '€ — Euro' ? 'selected' : ''}>€ — Euro</option>
-                </select>
+                <div class="clbl">Moeda padrão</div>
+                <div class="csub">Simbolo monetário exibido nos preços</div>
               </div>
+              <select class="sel" id="c-currency" style="width: 220px; text-align: left;">
+                <option value="R$ — Real brasileiro" ${cfg.currency === 'R$ — Real brasileiro' ? 'selected' : ''}>R$ — Real brasileiro</option>
+                <option value="$ — Dólar" ${cfg.currency === '$ — Dólar' ? 'selected' : ''}>$ — Dólar</option>
+                <option value="€ — Euro" ${cfg.currency === '€ — Euro' ? 'selected' : ''}>€ — Euro</option>
+              </select>
             </div>
           </div>
+
           <div class="config-section">
             <h2>Dados do sistema</h2>
-            <div class="config-row full">
+            
+            <div class="permission-row" style="padding: 0.6rem 0; border-bottom: 1px solid rgba(255,255,255,0.04);">
               <div>
                 <div class="clbl">Exportar inventário CSV</div>
-                <div class="csub">Todos os produtos com estoque e preços</div>
+                <div class="csub">Baixar lista de produtos com estoque e preços</div>
               </div>
-              <button class="btn btn-ghost btn-sm" onclick="exportCSV()">Exportar</button>
+              <button class="btn btn-ghost btn-sm" style="min-width: 140px; justify-content: center;" onclick="exportCSV()">Exportar</button>
             </div>
-            <div class="config-row full">
+
+            <div class="permission-row" style="padding: 0.6rem 0; border-bottom: 1px solid rgba(255,255,255,0.04);">
+              <div>
+                <div class="clbl">Importar inventário CSV</div>
+                <div class="csub">Cadastra ou atualiza produtos em lote via arquivo .csv</div>
+              </div>
+              <button class="btn btn-gold btn-sm" style="min-width: 140px; justify-content: center;" onclick="triggerCSVImport()">Importar</button>
+            </div>
+
+            <div class="permission-row" style="padding: 0.6rem 0; border-bottom: 1px solid rgba(255,255,255,0.04);">
+              <div>
+                <div class="clbl">Baixar modelo CSV</div>
+                <div class="csub">Baixar planilha modelo de exemplo para importações</div>
+              </div>
+              <button class="btn btn-ghost btn-sm" style="min-width: 140px; justify-content: center;" onclick="downloadCSVTemplate()">Baixar modelo</button>
+            </div>
+
+            <div class="permission-row" style="padding: 0.6rem 0; border-bottom: 1px solid rgba(255,255,255,0.04);">
               <div>
                 <div class="clbl">Exportar histórico de saídas</div>
-                <div class="csub">Log completo de movimentações</div>
+                <div class="csub">Baixar histórico completo de saídas em formato .csv</div>
               </div>
-              <button class="btn btn-ghost btn-sm" onclick="exportLogCSV()">Exportar</button>
+              <button class="btn btn-ghost btn-sm" style="min-width: 140px; justify-content: center;" onclick="exportLogCSV()">Exportar</button>
             </div>
-            <div class="config-row full">
+
+            <div class="permission-row" style="padding: 0.6rem 0;">
               <div>
                 <div class="clbl">Limpar histórico</div>
-                <div class="csub">Remove todos os registros de saída</div>
+                <div class="csub" style="color: var(--err);">Exclui de forma definitiva os logs de saídas</div>
               </div>
-              <button class="btn btn-red btn-sm" onclick="clearLog()">Limpar</button>
+              <button class="btn btn-red btn-sm" style="min-width: 140px; justify-content: center;" onclick="clearLog()">Limpar</button>
+            </div>
+
+            <div class="permission-row" style="padding: 0.6rem 0; border-top: 1px solid rgba(255,255,255,0.06);">
+              <div>
+                <div class="clbl">Resetar sistema</div>
+                <div class="csub" style="color: var(--err);">Exclui permanentemente todos os produtos, fornecedores, saídas, entradas e configurações</div>
+              </div>
+              <button class="btn btn-red btn-sm" style="min-width: 140px; justify-content: center; background: rgba(255, 71, 87, 0.15); border-color: rgba(255, 71, 87, 0.25); color: #ff4757;" onclick="clearAllSystemData()">Resetar tudo</button>
             </div>
           </div>
         `,
         sobre: `
-          <div class="config-section">
-            <div style="background: var(--s3); border: 1px solid var(--gold-bd); border-radius: var(--rm); padding: 1.25rem; text-align: center;">
-              <div style="font-family: 'Elms Sans', sans-serif; font-size: 30px; font-weight: 700; color: var(--gold); margin-bottom: .3rem;">Meu <em style="font-style: italic; color: var(--gold-l); font-weight: 500;">Estoque</em></div>
-              <div style="font-size: 12px; color: var(--text-s);">Sistema elegante de gestão de estoque v1.0.0</div>
+          <div class="config-section" style="gap: 1.5rem; border: none; background: transparent; padding: 0;">
+            <!-- Card Principal com Gradient e Branding EJC -->
+            <div style="background: linear-gradient(135deg, rgba(200, 168, 75, 0.12) 0%, rgba(12, 12, 22, 0.9) 100%); border: 1px solid var(--gold-bd); border-radius: 20px; padding: 2.2rem 1.5rem; text-align: center; position: relative; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.25);">
+              <div style="position: absolute; top: -50px; right: -50px; width: 150px; height: 150px; background: radial-gradient(circle, rgba(200,168,75,0.15) 0%, transparent 70%); pointer-events: none;"></div>
+              
+              <div style="display: inline-flex; align-items: center; justify-content: center; width: 60px; height: 60px; border-radius: 50%; border: 1.5px solid var(--gold); background: rgba(5, 5, 5, 0.8); color: var(--gold); font-size: 26px; font-weight: bold; margin-bottom: 1rem; box-shadow: 0 0 20px rgba(200,168,75,0.2);">
+                ✝
+              </div>
+              
+              <h2 style="font-family: 'Cinzel', serif; font-size: 24px; font-weight: 700; color: #ffffff; letter-spacing: 1px; margin-bottom: 0.2rem;">
+                CAIXA BOMBONIERE
+              </h2>
+              <h3 style="font-family: 'Cinzel', serif; font-size: 14px; font-weight: 600; color: var(--gold); letter-spacing: 2px; margin-bottom: 0.8rem; text-transform: uppercase;">
+                15° EJC
+              </h3>
+              <p style="font-size: 11.5px; color: var(--text-s); max-width: 320px; margin: 0 auto; line-height: 1.5;">
+                Paróquia Nossa Senhora Medianeira de Todas as Graças
+              </p>
+              <div style="width: 40px; height: 1px; background: var(--gold-bd); margin: 1.2rem auto;"></div>
+              <span style="font-size: 11px; color: var(--gold-l); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; background: rgba(200,168,75,0.1); border: 1px solid var(--gold-bd); padding: 4px 12px; border-radius: 12px;">
+                Que Deus abençoe este encontro
+              </span>
             </div>
-            <div class="cstt">Informações do sistema</div>
-            <div class="crow"><div class="clbl">Versão</div><span class="badge b-gold">1.0.0</span></div>
-            <div class="crow"><div class="clbl">Licença</div><span class="badge b-blue">Empresarial</span></div>
-            <div class="crow"><div class="clbl">Data de atualização</div><span style="font-size:13px;color:var(--text-s)">${todayD()}</span></div>
-            <div class="crow"><div class="clbl">Produtos suportados</div><span style="font-size:13px;color:var(--text-s)">Ilimitados</span></div>
+
+            <!-- Bento Grid de Status do Sistema -->
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; width: 100%;">
+              
+              <!-- Card 1: Metadados do App -->
+              <div style="background: var(--s3); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 1.2rem; display: flex; flex-direction: column; gap: 0.8rem; transition: transform 0.2s;" onmouseenter="this.style.transform='translateY(-2px)'" onmouseleave="this.style.transform='translateY(0)'">
+                <h4 style="font-size: 12px; color: var(--text-s); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 0.5rem; margin: 0; display: flex; align-items: center; gap: 6px;">
+                  <i class="ti ti-info-circle" style="color: var(--gold); font-size: 15px;"></i> Sistema
+                </h4>
+                <div style="display: grid; gap: 0.6rem;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12.5px;">
+                    <span style="color: var(--text-m);">Versão</span>
+                    <strong style="color: var(--gold-l);">1.0.0</strong>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12.5px;">
+                    <span style="color: var(--text-m);">Licença</span>
+                    <span style="font-size: 10.5px; font-weight: 600; text-transform: uppercase; background: rgba(96,165,250,0.1); border: 1px solid rgba(96,165,250,0.2); color: var(--blue); padding: 2px 8px; border-radius: 8px;">
+                      Oficial EJC
+                    </span>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12.5px;">
+                    <span style="color: var(--text-m);">Atualização</span>
+                    <span style="color: var(--text-s);">${todayD()}</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 2: Estatísticas de Uso -->
+              <div style="background: var(--s3); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 1.2rem; display: flex; flex-direction: column; gap: 0.8rem; transition: transform 0.2s;" onmouseenter="this.style.transform='translateY(-2px)'" onmouseleave="this.style.transform='translateY(0)'">
+                <h4 style="font-size: 12px; color: var(--text-s); font-weight: 600; text-transform: uppercase; letter-spacing: 1px; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 0.5rem; margin: 0; display: flex; align-items: center; gap: 6px;">
+                  <i class="ti ti-chart-bar" style="color: var(--gold); font-size: 15px;"></i> Estatísticas
+                </h4>
+                <div style="display: grid; gap: 0.6rem;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12.5px;">
+                    <span style="color: var(--text-m);">Produtos</span>
+                    <strong style="color: var(--text);">${products.length}</strong>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12.5px;">
+                    <span style="color: var(--text-m);">Fornecedores</span>
+                    <strong style="color: var(--text);">${suppliers.length}</strong>
+                  </div>
+                  <div style="display: flex; justify-content: space-between; align-items: center; font-size: 12.5px;">
+                    <span style="color: var(--text-m);">Saídas</span>
+                    <strong style="color: var(--text);">${log.length}</strong>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Rodapé / Créditos -->
+            <div style="text-align: center; margin-top: 0.5rem; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.06); width: 100%;">
+              <span style="font-size: 11px; color: var(--text-m); font-weight: 500;">
+                Desenvolvido por <strong style="color: var(--text-s);">Munago Desenvolvedora de Software</strong>
+              </span>
+            </div>
           </div>
         `
       };
+
+      const cleanName = cfg.empresa.replace(/\s+(ltda\.?|ltd\.?)$/i, '');
+      const badgeChar = cleanName ? cleanName[0].toUpperCase() : 'M';
 
       return `
   <div class="config-page config-page--tabs">
     <div class="config-header">
       <div style="display:flex;align-items:center;gap:1rem;min-width:0;">
-        <div class="config-badge">${cfg.empresa[0] || 'M'}</div>
+        <div class="config-badge">${badgeChar}</div>
         <div style="min-width:0;">
-          <div class="config-title">${cfg.empresa}</div>
+          <div class="config-title">${cleanName}</div>
           <div class="config-subtitle">Configurações do sistema</div>
         </div>
       </div>
-      <div style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:.75rem;">
         <button class="btn btn-ghost btn-sm" onclick="goPage('estoque')">Voltar</button>
         <button class="btn btn-gold" onclick="saveCfg()">Salvar alterações</button>
       </div>
     </div>
-    <div class="config-body">
-      <aside class="config-sidebar">
-        ${tabs.map(tab => `<div class="config-tab ${cfgTab === tab.k ? 'active' : ''}" onclick="cfgTab='${tab.k}';render()"><span class="config-tab-icon">${tab.icon}</span><span class="config-tab-label">${tab.l}</span></div>`).join('')}
-      </aside>
-      <div class="config-content">
+    <div class="config-body" style="display: block; width: 100%;">
+      <div class="config-content" style="width: 100%; max-width: none;">
         ${sections[cfgTab]}
       </div>
     </div>
   </div>`;
     }
-    function saveCfg() {
+    async function saveCfg() {
       const e = document.getElementById('c-emp'), cn = document.getElementById('c-cnpj'), em = document.getElementById('c-email');
       const addr = document.getElementById('c-address'), city = document.getElementById('c-city');
       const state = document.getElementById('c-state'), zip = document.getElementById('c-zip');
@@ -4944,20 +6238,44 @@
           notify('Digite a senha atual para confirmar', 'err');
           return;
         }
-        if (curPass !== cfg.senha) {
+        if (newPass.length < 6) {
+          notify('A nova senha deve ter pelo menos 6 caracteres', 'err');
+          return;
+        }
+        if (!supabaseClient) {
+          notify('Conecte-se ao Supabase para alterar a senha', 'err');
+          return;
+        }
+        const { data: userData } = await supabaseClient.auth.getUser();
+        const userEmail = userData?.user?.email;
+        if (!userEmail) {
+          notify('Sessão expirada. Faça login novamente.', 'err');
+          return;
+        }
+        const { error: verifyErr } = await supabaseClient.auth.signInWithPassword({
+          email: userEmail,
+          password: curPass
+        });
+        if (verifyErr) {
           notify('Senha atual incorreta', 'err');
           return;
         }
-        if (newPass.length < 4) {
-          notify('A nova senha deve ter pelo menos 4 caracteres', 'err');
+        const { error: updateErr } = await supabaseClient.auth.updateUser({ password: newPass });
+        if (updateErr) {
+          notify('Erro ao alterar senha: ' + updateErr.message, 'err');
           return;
         }
-        cfg.senha = newPass;
         notify('Senha alterada com sucesso', 'ok');
       }
 
       saveDB();
       document.getElementById('sb-company').textContent = cfg.empresa;
+      const brandNameEl = document.getElementById('sb-brand-name');
+      if (brandNameEl) brandNameEl.textContent = cfg.empresa.replace(/\s+(ltda\.?|ltd\.?)$/i, '');
+      const preview = document.getElementById('company-logo-preview');
+      if (preview && !localStorage.getItem('aurum_company_logo')) {
+        preview.innerHTML = (cfg.empresa || 'ME').slice(0, 2).toUpperCase();
+      }
       notify('Configurações salvas com sucesso', 'ok');
       render();
     }
@@ -4968,20 +6286,74 @@
       btn.textContent = cfg.darkMode ? '☀' : '🌙';
     }
 
-    function toggleTheme() {
+    function toggleTheme(event) {
       const checkbox = document.getElementById('c-dark');
-      if (checkbox) {
-        cfg.darkMode = checkbox.checked;
-      } else {
-        cfg.darkMode = !cfg.darkMode;
+      
+      const changeThemeState = () => {
+        if (checkbox) {
+          cfg.darkMode = checkbox.checked;
+        } else {
+          cfg.darkMode = !cfg.darkMode;
+        }
+        saveDB();
+        if (cfg.darkMode) document.documentElement.classList.remove('light');
+        else document.documentElement.classList.add('light');
+        if (checkbox) checkbox.checked = cfg.darkMode;
+        updateThemeButton();
+        notify(cfg.darkMode ? 'Tema escuro ativado' : 'Tema claro ativado', 'ok');
+        render();
+      };
+
+      // Se a API View Transition não for suportada, executa a mudança diretamente
+      if (!document.startViewTransition) {
+        changeThemeState();
+        return;
       }
-      saveDB();
-      if (cfg.darkMode) document.documentElement.classList.remove('light');
-      else document.documentElement.classList.add('light');
-      if (checkbox) checkbox.checked = cfg.darkMode;
-      updateThemeButton();
-      notify(cfg.darkMode ? 'Tema escuro ativado' : 'Tema claro ativado', 'ok');
-      render();
+
+      // Determina as coordenadas de clique ou a posição do botão/checkbox
+      let x, y;
+      if (event && typeof event.clientX === 'number') {
+        x = event.clientX;
+        y = event.clientY;
+      } else {
+        const trigger = document.getElementById('theme-toggle') || document.getElementById('c-dark');
+        if (trigger) {
+          const rect = trigger.getBoundingClientRect();
+          x = rect.left + rect.width / 2;
+          y = rect.top + rect.height / 2;
+        } else {
+          x = window.innerWidth / 2;
+          y = window.innerHeight / 2;
+        }
+      }
+
+      // Calcula o raio final até o canto mais distante da tela
+      const endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+
+      const transition = document.startViewTransition(() => {
+        changeThemeState();
+      });
+
+      transition.ready.then(() => {
+        const clipPath = [
+          `circle(0px at ${x}px ${y}px)`,
+          `circle(${endRadius}px at ${x}px ${y}px)`
+        ];
+        
+        document.documentElement.animate(
+          {
+            clipPath: clipPath
+          },
+          {
+            duration: 500,
+            easing: 'cubic-bezier(0.4, 0, 0.2, 1)',
+            pseudoElement: '::view-transition-new(root)'
+          }
+        );
+      });
     }
 
     function openAddAdmin() {
@@ -5019,7 +6391,7 @@
 
     /* ══ CRUD PRODUTOS ══ */
     function addOne(id) {
-      const p = products.find(x => x.id === id);
+      const p = products.find(x => String(x.id) === String(id));
       if (p) {
         p.stock++;
         saveDB();
@@ -5029,7 +6401,7 @@
       }
     }
     function addToCart(id) {
-      const p = products.find(x => x.id === id);
+      const p = products.find(x => String(x.id) === String(id));
       if (!p) return;
       if (p.stock === 0) { notify(`"${p.name}" está sem estoque`, 'err'); return; }
       const item = cart.find(x => x.id === id);
@@ -5045,7 +6417,7 @@
     }
     function changeCartQty(id, delta, value) {
       const item = cart.find(x => x.id === id);
-      const p = products.find(x => x.id === id);
+      const p = products.find(x => String(x.id) === String(id));
       if (!item || !p) return;
       let nextQty = item.qty;
       if (value !== undefined && value !== null) {
@@ -5241,7 +6613,7 @@
       }
       const entriesToProcess = [];
       pendingPayment.items.forEach(item => {
-        const p = products.find(x => x.id === item.product.id);
+        const p = products.find(x => String(x.id) === String(item.product.id));
         if (!p || item.qty < 1) return;
         const qty = Math.min(item.qty, p.stock);
         if (qty === 0) return;
@@ -5259,7 +6631,7 @@
       saveDB();
       if (supabaseClient) entriesToProcess.forEach(entry => insertLogToSupabase(entry));
       entriesToProcess.forEach(entry => {
-        const p = products.find(x => x.id === entry.id);
+        const p = products.find(x => String(x.id) === String(entry.id));
         checkStockAlert(p);
       });
       const total = entriesToProcess.reduce((sum, e) => sum + e.total, 0);
@@ -5276,7 +6648,7 @@
       render();
     }
 
-    function rmOne(id) { const p = products.find(x => x.id === id); if (p && p.stock > 0) openRmModal(p) }
+    function rmOne(id) { const p = products.find(x => String(x.id) === String(id)); if (p && p.stock > 0) openRmModal(p) }
 
     function openRmModal(p) {
       document.getElementById('modal').innerHTML = `<div class="mhd"><div><div class="msub">Registrar saída</div><div class="mttl">${p.name}</div></div><button class="cbtn" onclick="closeModal()">×</button></div>
@@ -5293,16 +6665,73 @@
     }
 
     function openViewProd(id) {
-      const p = products.find(x => x.id === id);
-      if (!p) return;
+      const p = products.find(x => String(x.id) === String(id));
+      if (!p) { console.warn('openViewProd: produto não encontrado, id=', id, 'products=', products.map(x=>x.id)); return; }
       const status = stOf(p.stock);
       document.getElementById('modal').innerHTML = `<div class="mhd"><div><div class="msub">Detalhes do produto</div><div class="mttl">${p.name}</div></div><button class="cbtn" onclick="closeModal()">×</button></div>
   <div class="mbody">
-    <div class="prod-view"><div class="prod-view-image">${p.name.slice(0, 2).toUpperCase()}</div>
-      <div class="prod-view-content"><strong>${p.cat || 'Sem categoria'}</strong><p>${p.desc}</p></div></div>
-    <div class="pc-meta"><span>Código: ${p.id}</span><span>Fornecedor: ${p.supplier || '—'}</span></div>
-    <div class="pc-stats"><span>Estoque disponível: ${p.stock} un</span><span>Valor: ${fmt(p.price)}</span></div>
-    <div class="pc-meta"><span>Alerta mínimo: ${p.min} un</span><span>Status: <span class="badge ${status.c}">${status.l}</span></span></div>
+    <div class="prod-view-layout">
+      <div class="prod-view-image-container">
+        <div class="prod-view-avatar">${p.name.slice(0, 2).toUpperCase()}</div>
+        <div class="prod-view-image-glow"></div>
+      </div>
+      <div class="prod-view-main-info">
+        <div class="prod-view-header-row">
+          <span class="prod-view-cat-badge">
+            <i class="ti ti-tag"></i> ${p.cat || 'Sem categoria'}
+          </span>
+        </div>
+        <div class="prod-view-desc-box">
+          ${p.desc || 'Sem descrição cadastrada.'}
+        </div>
+        <div class="prod-view-details-grid">
+          <div class="prod-view-detail-card">
+            <div class="detail-icon"><i class="ti ti-hash"></i></div>
+            <div class="prod-view-detail-info">
+              <span class="prod-view-detail-label">Código</span>
+              <span class="prod-view-detail-value">${p.id}</span>
+            </div>
+          </div>
+          <div class="prod-view-detail-card">
+            <div class="detail-icon"><i class="ti ti-truck-delivery"></i></div>
+            <div class="prod-view-detail-info">
+              <span class="prod-view-detail-label">Fornecedor</span>
+              <span class="prod-view-detail-value">${p.supplier || '—'}</span>
+            </div>
+          </div>
+          <div class="prod-view-detail-card">
+            <div class="detail-icon"><i class="ti ti-coin"></i></div>
+            <div class="prod-view-detail-info">
+              <span class="prod-view-detail-label">Valor</span>
+              <span class="prod-view-detail-value text-gold">${fmt(p.price)}</span>
+            </div>
+          </div>
+          <div class="prod-view-detail-card">
+            <div class="detail-icon"><i class="ti ti-box"></i></div>
+            <div class="prod-view-detail-info">
+              <span class="prod-view-detail-label">Disponível</span>
+              <span class="prod-view-detail-value">${p.stock} un</span>
+            </div>
+          </div>
+          <div class="prod-view-detail-card">
+            <div class="detail-icon"><i class="ti ti-bell-ringing"></i></div>
+            <div class="prod-view-detail-info">
+              <span class="prod-view-detail-label">Alerta Mínimo</span>
+              <span class="prod-view-detail-value">${p.min} un</span>
+            </div>
+          </div>
+          <div class="prod-view-detail-card">
+            <div class="detail-icon"><i class="ti ti-info-circle"></i></div>
+            <div class="prod-view-detail-info">
+              <span class="prod-view-detail-label">Status</span>
+              <span class="prod-view-detail-value">
+                <span class="badge ${status.c}">${status.l}</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
   <div class="mft"><button class="btn btn-ghost" onclick="closeModal()">Fechar</button><button class="btn btn-gold" onclick="addToCart('${p.id}')">Adicionar ao carrinho</button></div>`;
       showOv();
@@ -5310,7 +6739,7 @@
     function upCalc(price, max) { const q = Math.min(Math.max(1, parseInt(document.getElementById('rq').value) || 1), max); document.getElementById('rq').value = q; document.getElementById('rt').textContent = fmt(q * price) }
     function confirmRm(id, price, max) {
       const qty = Math.min(Math.max(1, parseInt(document.getElementById('rq').value) || 1), max);
-      const p = products.find(x => x.id === id); p.stock -= qty;
+      const p = products.find(x => String(x.id) === String(id)); p.stock -= qty;
       const entry = { id: p.id, name: p.name, supplier: p.supplier, qty, unit: price, total: qty * price, time: nowT(), date: todayD() };
       log.push(entry);
       saveDB();
@@ -5323,7 +6752,7 @@
       closeModal(); render();
     }
     function openAddProd() { editId = null; document.getElementById('modal').innerHTML = buildProdForm({ id: genId('MEU', nProd), name: '', cat: '', desc: '', supplier: '', price: '', stock: '', min: 10 }, true); showOv() }
-    function openEditProd(id) { editId = id; document.getElementById('modal').innerHTML = buildProdForm(products.find(x => x.id === id), false); showOv() }
+    function openEditProd(id) { editId = id; document.getElementById('modal').innerHTML = buildProdForm(products.find(x => String(x.id) === String(id)), false); showOv() }
     function buildProdForm(p, isNew) {
       return `<div class="mhd"><div><div class="msub">${isNew ? 'Novo produto' : 'Editar produto'}</div><div class="mttl">${isNew ? 'Cadastro de produto' : p.name}</div></div><button class="cbtn" onclick="closeModal()">×</button></div>
   <div class="mbody">
@@ -5350,14 +6779,14 @@
       if (!id || !name) { notify('Preencha código e nome', 'err'); return }
       let p;
       if (isNew) {
-        if (products.find(x => x.id === id)) { notify('Código já existe', 'err'); return }
+        if (products.find(x => String(x.id) === String(id))) { notify('Código já existe', 'err'); return }
         p = { id, name, cat, desc, supplier, price, stock, min };
         products.push(p);
         nProd++;
         notify(`"${name}" cadastrado com sucesso`, 'ok');
       }
       else {
-        p = products.find(x => x.id === editId);
+        p = products.find(x => String(x.id) === String(editId));
         Object.assign(p, { name, cat, desc, supplier, price, stock, min });
         notify(`"${name}" atualizado`, 'ok');
       }
@@ -5366,14 +6795,15 @@
       closeModal(); render();
     }
     function delProdConfirm(id) {
-      const p = products.find(x => x.id === id);
+      const p = products.find(x => String(x.id) === String(id));
       document.getElementById('modal').innerHTML = `<div class="mhd"><div><div class="msub">Confirmar exclusão</div><div class="mttl">Excluir produto</div></div><button class="cbtn" onclick="closeModal()">×</button></div>
   <div class="mbody"><div class="wbox">Tem certeza que deseja excluir permanentemente:<span class="wname">${p.name} · ${p.id}</span><span style="font-size:11px;opacity:.7;display:block;margin-top:3px">Esta ação não poderá ser desfeita.</span></div></div>
   <div class="mft"><button class="btn btn-ghost" onclick="closeModal()">Cancelar</button><button class="btn btn-red" onclick="delProd('${id}')">Excluir produto</button></div>`;
       showOv();
     }
     function delProd(id) {
-      const p = products.find(x => x.id === id);
+      const p = products.find(x => String(x.id) === String(id));
+      trackDeletedProduct(id);
       products = products.filter(x => x.id !== id);
       saveDB();
       if (supabaseClient) deleteProductFromSupabase(id);
@@ -5426,6 +6856,7 @@
     }
     function delSupp(id) {
       const s = suppliers.find(x => x.id === id);
+      trackDeletedSupplier(id);
       suppliers = suppliers.filter(x => x.id !== id);
       saveDB();
       if (supabaseClient) deleteSupplierFromSupabase(id);
@@ -5635,16 +7066,171 @@
       event.target.value = '';
     }
 
+    function downloadCSVTemplate() {
+      const csvContent = 'Código;Nome;Categoria;Descrição;Fornecedor;Preço;Estoque;Mínimo\n' +
+        'MEU-001;Refrigerante Lata;Bebidas;Refrigerante de cola 350ml;Distribuidora Coca;5,00;100;15\n' +
+        'MEU-002;Chocolate Barra;Doces;Chocolate ao leite 90g;Distribuidora Nestlé;7,50;50;10\n' +
+        'MEU-003;Salgadinho Piraque;Salgados;Salgadinho de trigo sabor queijo 100g;Distribuidora Piraque;4,20;80;12\n' +
+        ';Bala de Goma;Doces;Pacote de bala de gama de frutas;Distribuidora Doces;2,50;120;20';
+      
+      const blob = new Blob(["\ufeff" + csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'modelo_importacao.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      notify('Modelo CSV baixado com sucesso', 'ok');
+    }
+
+    function triggerCSVImport() {
+      document.getElementById('csv-import-file').click();
+    }
+
+    async function handleCSVImport(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = async () => {
+        try {
+          const text = reader.result;
+          const lines = text.split(/\r?\n/).filter(line => line.trim() !== '');
+          if (lines.length < 2) {
+            notify('O arquivo CSV deve conter um cabeçalho e pelo menos uma linha de dados.', 'err');
+            return;
+          }
+
+          // Auto-detecta separador (, ou ;)
+          let sep = ',';
+          if (lines[0].includes(';') && (lines[0].split(';').length > lines[0].split(',').length)) {
+            sep = ';';
+          }
+
+          const headers = parseCSVLine(lines[0], sep).map(h => h.toLowerCase().trim());
+          
+          // Mapeia índices de colunas
+          const mapCol = (names) => headers.findIndex(h => names.some(n => h.includes(n)));
+          
+          const idIdx = mapCol(['código', 'codigo', 'id']);
+          const nameIdx = mapCol(['nome', 'produto', 'name']);
+          const catIdx = mapCol(['categoria', 'cat']);
+          const descIdx = mapCol(['descrição', 'descricao', 'desc']);
+          const supplierIdx = mapCol(['fornecedor', 'supplier']);
+          const priceIdx = mapCol(['preço', 'preco', 'valor', 'price']);
+          const stockIdx = mapCol(['estoque', 'quantidade', 'qtd', 'stock']);
+          const minIdx = mapCol(['mínimo', 'minimo', 'alerta', 'min']);
+
+          let importedCount = 0;
+          let updatedCount = 0;
+
+          // Processa as linhas
+          for (let i = 1; i < lines.length; i++) {
+            const row = parseCSVLine(lines[i], sep);
+            if (row.length === 0 || (row.length === 1 && row[0] === '')) continue;
+
+            const valOf = (idx, defIdx) => {
+              const actualIdx = idx !== -1 ? idx : defIdx;
+              return row[actualIdx] !== undefined ? row[actualIdx].trim() : '';
+            };
+
+            let name = valOf(nameIdx, 1);
+            if (!name) continue;
+
+            let id = valOf(idIdx, 0);
+            if (!id) {
+              id = `MEU-${String(nProd).padStart(3, '0')}`;
+              nProd++;
+            }
+
+            let cat = valOf(catIdx, 2) || 'Geral';
+            let desc = valOf(descIdx, 3) || '';
+            let supplier = valOf(supplierIdx, 4) || 'Geral';
+            
+            const parseNum = (strVal, def) => {
+              if (!strVal) return def;
+              let clean = strVal.replace(/[R$\s]/g, '').replace(',', '.');
+              let val = parseFloat(clean);
+              return isNaN(val) ? def : val;
+            };
+
+            let price = parseNum(valOf(priceIdx, 5), 0);
+            let stock = parseInt(parseNum(valOf(stockIdx, 6), 0));
+            let min = parseInt(parseNum(valOf(minIdx, 7), 5));
+
+            const existingIdx = products.findIndex(p => String(p.id) === String(id));
+            const newProduct = { id, name, cat, desc, supplier, price, stock, min };
+
+            if (existingIdx !== -1) {
+              products[existingIdx] = newProduct;
+              updatedCount++;
+            } else {
+              products.push(newProduct);
+              importedCount++;
+            }
+
+            if (cat && !categories.includes(cat)) categories.push(cat);
+            
+            if (supabaseClient) {
+              await syncProductToSupabase(newProduct);
+            }
+          }
+
+          saveDB();
+          updateCounters();
+          render();
+          notify(`Importação concluída! ${importedCount} novos, ${updatedCount} atualizados.`, 'ok');
+
+        } catch (err) {
+          notify('Falha ao processar arquivo CSV.', 'err');
+          console.error(err);
+        }
+      };
+
+      reader.readAsText(file, 'UTF-8');
+      event.target.value = '';
+    }
+
+    function parseCSVLine(text, separator = ',') {
+      let p = '', r = [];
+      let q = false;
+      for (let i = 0; i < text.length; i++) {
+        let c = text[i];
+        if (c === '"') {
+          q = !q;
+        } else if (c === separator && !q) {
+          r.push(p.trim().replace(/^"|"$/g, ''));
+          p = '';
+        } else {
+          p += c;
+        }
+      }
+      r.push(p.trim().replace(/^"|"$/g, ''));
+      return r;
+    }
+
     /* ══ MODAL ══ */
     function showOv() { document.getElementById('overlay').style.display = 'flex' }
     function closeModal() { document.getElementById('overlay').style.display = 'none' }
     function ocl(e) { if (e.target === document.getElementById('overlay')) closeModal() }
 
+    /* ══ RESPONSIVE MENU ══ */
+    function toggleSidebar() {
+      const sb = document.querySelector('.sidebar');
+      const bd = document.getElementById('sidebar-backdrop');
+      if (sb && bd) {
+        sb.classList.toggle('open');
+        bd.classList.toggle('show');
+      }
+    }
+
     /* ══ INIT ══ */
     checkAuth();
     if (authenticated) {
       if (page === 'estoque') {
-        document.getElementById('tba').innerHTML = `<button class="btn btn-gold" onclick="openAddProd()"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>Novo produto</button>`;
+        document.getElementById('tba').innerHTML = `<button class="btn btn-ghost btn-sm" onclick="triggerCSVImport()"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2z"/><path d="M12 11v6"/><path d="M9 14l3-3 3 3"/></svg>Importar CSV</button><button class="btn btn-gold" onclick="openAddProd()"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>Novo produto</button>`;
       } else {
         document.getElementById('tba').innerHTML = '';
       }
@@ -5671,6 +7257,159 @@
           document.body.appendChild(btn);
         }
       } catch(e) { console.warn('Dev button failed', e); }
+    })();
+  </script>
+
+  <!-- DOVE ANIMATION -->
+  <script>
+    (function initDoves() {
+      const canvas = document.getElementById('dove-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      let W, H, doves = [], animId;
+
+      function resize() {
+        W = canvas.width  = window.innerWidth;
+        H = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      // Dove factory
+      function makeDove() {
+        const fromLeft = Math.random() > 0.5;
+        const scale = 0.5 + Math.random() * 0.7;
+        const speed = (0.5 + Math.random() * 0.8) * (fromLeft ? 1 : -1);
+        return {
+          x: fromLeft ? -80 : W + 80,
+          y: 40 + Math.random() * (H * 0.75),
+          vx: speed,
+          vy: (Math.random() - 0.5) * 0.3,
+          scale,
+          flapSpeed: 0.06 + Math.random() * 0.06,
+          flapPhase: Math.random() * Math.PI * 2,
+          flipX: fromLeft ? 1 : -1,
+          opacity: 0.6 + Math.random() * 0.4,
+        };
+      }
+
+      // Seed initial doves scattered across screen
+      for (let i = 0; i < 12; i++) {
+        const d = makeDove();
+        d.x = Math.random() * W;
+        doves.push(d);
+      }
+
+      function drawDove(d, t) {
+        ctx.save();
+        ctx.translate(d.x, d.y);
+        ctx.scale(d.flipX * d.scale, d.scale);
+        ctx.globalAlpha = d.opacity;
+
+        // Wing angle oscillates (flapping)
+        const wing = Math.sin(t * d.flapSpeed * 60 + d.flapPhase) * 0.65;
+
+        // Colour: soft warm gold/white gradient
+        const grad = ctx.createLinearGradient(0, -30, 0, 30);
+        grad.addColorStop(0, 'rgba(255, 245, 200, 0.98)');
+        grad.addColorStop(1, 'rgba(210, 175, 90, 0.7)');
+        ctx.fillStyle = grad;
+        ctx.strokeStyle = 'rgba(255,240,190,0.35)';
+        ctx.lineWidth = 0.8;
+
+        // --- Body ---
+        ctx.beginPath();
+        ctx.ellipse(0, 4, 9, 5, 0.15, 0, Math.PI * 2);
+        ctx.fill();
+
+        // --- Head ---
+        ctx.beginPath();
+        ctx.arc(10, -2, 4, 0, Math.PI * 2);
+        ctx.fill();
+
+        // --- Beak ---
+        ctx.fillStyle = 'rgba(255, 210, 100, 0.9)';
+        ctx.beginPath();
+        ctx.moveTo(14, -2);
+        ctx.lineTo(19, -1);
+        ctx.lineTo(14, 1);
+        ctx.closePath();
+        ctx.fill();
+
+        // --- Eye ---
+        ctx.fillStyle = 'rgba(20,10,0,0.9)';
+        ctx.beginPath();
+        ctx.arc(12, -3, 1.2, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = grad;
+
+        // --- Upper right wing ---
+        ctx.save();
+        ctx.rotate(-wing * 0.5);
+        ctx.beginPath();
+        ctx.moveTo(2, 2);
+        ctx.bezierCurveTo(10, -28 + wing * 18, 36, -22 + wing * 10, 30, 10);
+        ctx.bezierCurveTo(18, 6, 6, 8, 2, 2);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        // --- Upper left wing ---
+        ctx.save();
+        ctx.rotate(wing * 0.5);
+        ctx.beginPath();
+        ctx.moveTo(-2, 2);
+        ctx.bezierCurveTo(-10, -24 + wing * 14, -34, -18 + wing * 8, -28, 10);
+        ctx.bezierCurveTo(-16, 6, -5, 8, -2, 2);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+
+        // --- Tail ---
+        ctx.beginPath();
+        ctx.moveTo(-8, 6);
+        ctx.bezierCurveTo(-14, 14, -10, 20, -8, 18);
+        ctx.bezierCurveTo(-6, 20, -2, 14, 0, 8);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      let last = 0;
+      function loop(t) {
+        last = t;
+
+        ctx.clearRect(0, 0, W, H);
+
+        for (let i = doves.length - 1; i >= 0; i--) {
+          const d = doves[i];
+          d.x += d.vx;
+          d.y += d.vy;
+          // gentle wave up-down
+          d.y += Math.sin(t * 0.001 + d.flapPhase) * 0.18;
+
+          drawDove(d, t * 0.001);
+
+          // Recycle dove when off screen
+          if ((d.vx > 0 && d.x > W + 100) || (d.vx < 0 && d.x < -100)) {
+            doves[i] = makeDove();
+          }
+        }
+
+        // Occasionally spawn a new dove if under cap
+        if (doves.length < 14 && Math.random() < 0.003) {
+          doves.push(makeDove());
+        }
+
+        animId = requestAnimationFrame(loop);
+      }
+
+      animId = requestAnimationFrame(loop);
     })();
   </script>
 </body>
